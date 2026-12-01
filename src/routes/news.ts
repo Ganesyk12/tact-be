@@ -77,16 +77,35 @@ newsRouter.get(
     })
     if (!post) throw notFound('Berita')
 
-    const related = await prisma.newsPost.findMany({
-      where: {
-        slug: { not: slug },
-        status: 'published',
-        ...(post.tagId ? { tagId: post.tagId } : {}),
-      },
-      select: listSelect,
-      orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
-      take: 3,
-    })
+    // Berita terkait: utamakan yang tag sama, lalu lengkapi dengan berita
+    // terbaru lainnya. Tanpa langkah kedua, berita dengan tag unik
+    // (mis. Merch/Event) bisa jadi tidak punya saran sama sekali.
+    const RELATED_TAKE = 6
+
+    const sameTag = post.tagId
+      ? await prisma.newsPost.findMany({
+          where: { slug: { not: slug }, status: 'published', tagId: post.tagId },
+          select: listSelect,
+          orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
+          take: RELATED_TAKE,
+        })
+      : []
+
+    let related = sameTag
+
+    if (related.length < RELATED_TAKE) {
+      const picked = related.map((item) => item.slug)
+      const fillers = await prisma.newsPost.findMany({
+        where: {
+          status: 'published',
+          slug: picked.length ? { not: slug, notIn: picked } : { not: slug },
+        },
+        select: listSelect,
+        orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
+        take: RELATED_TAKE - related.length,
+      })
+      related = [...related, ...fillers]
+    }
 
     // Hitungan view tidak perlu menahan response
     void prisma.newsPost

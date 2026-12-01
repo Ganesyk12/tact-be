@@ -2,6 +2,7 @@ import { Router } from 'express'
 import { asyncHandler } from '../lib/http.ts'
 import { prisma } from '../prisma.ts'
 import { adminRouter } from './admin.ts'
+import { authRouter } from './auth.ts'
 import { botRouter } from './bot.ts'
 import { cornerRouter } from './corner.ts'
 import { galleryRouter } from './gallery.ts'
@@ -43,4 +44,7 @@ apiRouter.use(wallRouter)
 apiRouter.use(gamesRouter)
 
 // Moderasi / admin
+// Login (POST /admin/login) & sesi (GET /admin/me) dipasang lebih dulu,
+// sisanya dilindungi requireAdmin di dalam adminRouter.
+apiRouter.use('/admin', authRouter)
 apiRouter.use('/admin', adminRouter)

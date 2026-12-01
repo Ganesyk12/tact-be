@@ -18,5 +18,7 @@ export const env = {
     .split(',')
     .map((origin) => origin.trim())
     .filter(Boolean),
-  adminToken: process.env.ADMIN_TOKEN ?? (isProd ? required('ADMIN_TOKEN') : 'dev-admin-token-change-me'),
+  // Kunci penandatangan token sesi login (HMAC). Wajib di production:
+  // dipakai untuk menandatangani & memverifikasi token sesi admin.
+  sessionSecret: process.env.SESSION_SECRET ?? (isProd ? required('SESSION_SECRET') : 'dev-session-secret-change-me'),
 }

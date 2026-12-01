@@ -3,10 +3,14 @@ import { ApiError, asyncHandler, paginated, parsePagination, requireString } fro
 import { clearBannedWordsCache } from '../lib/moderation.ts'
 import { requireAdmin } from '../middleware/auth.ts'
 import { prisma } from '../prisma.ts'
+import { adminNewsRouter } from './adminNews.ts'
 
 export const adminRouter = Router()
 
 adminRouter.use(requireAdmin)
+
+// Kelola berita (CRUD)
+adminRouter.use('/news', adminNewsRouter)
 
 const WALL_STATUSES = ['pending', 'approved', 'rejected'] as const
 type WallStatus = (typeof WALL_STATUSES)[number]

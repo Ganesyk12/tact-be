@@ -1,0 +1,29 @@
+# dependencies
+node_modules
+
+# output
+dist
+out
+coverage
+
+# env & secrets (dipasang lewat compose env_file, bukan di dalam image)
+.env
+.env.*
+!.env.example
+
+# git & tools
+.git
+.gitignore
+.agents
+.vscode
+.idea
+
+# docs & logs
+docs
+*.log
+logs
+.DS_Store
+README.md
+docker-compose.yml
+Dockerfile
+.dockerignore

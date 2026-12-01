@@ -21,7 +21,8 @@ prisma/
 ├── lib/parse.ts           # parser tanggal Indonesia
 └── seed.ts                # seed idempoten dari snapshot
 scripts/
-└── snapshot-content.ts    # ambil konten dari ../fanbase-project/src/data
+├── snapshot-content.ts    # ambil konten dari ../fanbase-project/src/data
+└── seed-admin.ts          # buat/perbarui akun admin (login dashboard)
 src/
 ├── index.ts               # bootstrap server + graceful shutdown
 ├── app.ts                 # express app (cors, logger, error handling)
@@ -30,9 +31,11 @@ src/
 ├── lib/
 │   ├── http.ts            # ApiError, pagination, validator
 │   ├── moderation.ts      # filter kata kasar (dari tabel banned_words)
-│   └── rate-limit.ts      # rate limit in-memory
+│   ├── password.ts        # hash/verifikasi password (scrypt)
+│   ├── rate-limit.ts      # rate limit in-memory
+│   └── session.ts         # token sesi login (HMAC, tanpa tabel session)
 ├── middleware/
-│   ├── auth.ts            # Bearer ADMIN_TOKEN
+│   ├── auth.ts            # proteksi /api/admin/* (token sesi login)
 │   └── error.ts           # error handler + mapper error Prisma
 └── routes/
     ├── index.ts           # /api + /api/health
@@ -45,15 +48,58 @@ src/
     ├── bot.ts             # TrishaBot Q&A
     ├── wall.ts            # dinding pesan
     ├── games.ts           # leaderboard
+    ├── auth.ts            # POST /admin/login + GET /admin/me
     └── admin.ts           # moderasi & banned words
 prisma7.config.ts          # config Prisma 7 (datasource, seed)
+Dockerfile                 # image multistage (Bun + Alpine)
+docker-compose.yml         # deployment: service `api`
 ```
+
+## Deployment (Docker)
+
+Server cukup pull lalu run — tidak perlu setup Node/Bun/Postgres di host.
+
+```sh
+git pull
+cp .env.example .env      # isi DATABASE_URL, SESSION_SECRET, CORS_ORIGIN
+docker compose up -d --build
+docker compose logs -f api
+```
+
+- **Tidak ada service database.** Postgres diasumsikan sudah ada; isi
+  `DATABASE_URL` di `.env` (dibaca otomatis oleh `env_file`).
+- **Port internal saja.** `api` hanya `expose: 4000` (tidak publish ke host),
+  jadi API hanya bisa diakses dari container lain pada network yang sama.
+- **Network `tunnel` (external).** Sudah ada di server; container `tunnel`
+  tinggal memanggil API dengan `http://api:4000`.
+- **Schema database** tidak disentuh saat start. Kalau perlu sinkronkan
+  manual: `docker compose exec api ./node_modules/.bin/prisma db push`.
+
+Perintah harian:
+
+```sh
+docker compose ps                 # status
+docker compose logs -f api        # log server
+docker compose restart api        # restart setelah ubah env/kode
+docker compose down               # stop (data tidak hilang, DB di luar)
+docker compose up -d --build      # rebuild image setelah update kode
+```
+
+Multi-stage pada `Dockerfile`:
+
+| Stage   | Isi                                                                       |
+| ------- | ------------------------------------------------------------------------- |
+| `build` | `bun install --ignore-scripts` + `prisma generate` (target musl/Alpine)    |
+| `run`   | Image final: source + `node_modules` (termasuk Prisma Client hasil generate) |
+
+> Prisma 7 memakai query compiler (wasm), jadi client yang di-generate tidak
+> butuh engine native saat runtime.
 
 ## Setup
 
 ```sh
 bun install
-cp .env.example .env      # sesuaikan DATABASE_URL & ADMIN_TOKEN
+cp .env.example .env      # sesuaikan DATABASE_URL & SESSION_SECRET
 ```
 
 `?schema=fansite` pada `DATABASE_URL` wajib dipertahankan — semua tabel
@@ -80,14 +126,64 @@ bun run dev             # http://localhost:4000
 
 ### Environment
 
-| Variabel       | Wajib | Keterangan                                        |
-| -------------- | ----- | ------------------------------------------------- |
-| `DATABASE_URL` | ya    | `postgresql://user:pass@host:5432/tact?schema=fansite` |
-| `PORT`         | tidak | default `4000`                                    |
-| `NODE_ENV`     | tidak | `development` / `production`                      |
-| `CORS_ORIGIN`  | tidak | daftar origin dipisah koma, `*` untuk semua       |
-| `ADMIN_TOKEN`  | ya (production) | token endpoint `/api/admin/*`           |
-| `IP_HASH_SALT` | tidak | salt hash IP pesan dinding                        |
+| Variabel         | Wajib | Keterangan                                        |
+| ---------------- | ----- | ------------------------------------------------- |
+| `DATABASE_URL`   | ya    | `postgresql://user:pass@host:5432/tact?schema=fansite` |
+| `PORT`           | tidak | default `4000`                                    |
+| `NODE_ENV`       | tidak | `development` / `production`                      |
+| `CORS_ORIGIN`    | tidak | daftar origin dipisah koma, `*` untuk semua       |
+| `SESSION_SECRET` | ya (production) | kunci HMAC penandatangan token sesi login admin |
+| `IP_HASH_SALT`   | tidak | salt hash IP pesan dinding                        |
+
+## Login admin (akun, bukan token)
+
+Login memakai **email + password** yang disimpan di tabel `admins` (schema
+`fansite`). Password di-hash dengan **scrypt** (`src/lib/password.ts`).
+
+Kelola akun lewat CLI:
+
+```sh
+bun run db:seed:admin -- list                          # daftar akun
+bun run db:seed:admin -- create <email> <password> [admin|editor]
+bun run db:seed:admin -- set-password <email> <password>  # update password
+bun run db:seed:admin -- set-role <email> <admin|editor>
+bun run db:seed:admin -- remove <email>
+```
+
+`bun run db:seed` (seed konten) sekaligus membuat 2 akun dummy. Kredensialnya
+di-hardcode di `prisma/seed.ts` (bukan di `.env`):
+
+| Email            | Password    | Role   |
+| ---------------- | ----------- | ------ |
+| `admin@tact.id`  | `tact12345` | admin  |
+| `editor@tact.id` | `tact12345` | editor |
+
+> Seed hanya **membuat** akun yang belum ada — password yang sudah diganti
+> tidak ditimpa saat `db:seed` dijalankan ulang.
+
+### Update password
+
+Dua cara:
+
+1. **Dari dashboard** — menu akun (ikon power di kanan atas) → **Ubah
+   Password**. Butuh password lama + password baru (minimal 8 karakter).
+   Endpoint: `POST /api/admin/password` `{ currentPassword, newPassword }`.
+2. **Dari server** — `bun run db:seed:admin -- set-password <email> <password>`.
+
+Alur login:
+
+1. `POST /api/admin/login` dengan `{ email, password }` → server balas
+   `{ token, expiresAt, user }`. Token sesi stateless (HMAC-SHA256, berlaku
+   12 jam) — tidak perlu tabel session di database.
+2. Frontend menyimpan sesi di `localStorage` (`tact.adminSession`) dan
+   mengirim `Authorization: Bearer <token>` untuk semua request admin.
+3. `GET /api/admin/me` dipakai untuk cek sesi masih valid.
+4. `POST /api/admin/password` dipakai admin untuk mengganti passwordnya sendiri.
+
+Tidak ada lagi token statis (`ADMIN_TOKEN`) sebagai cara akses — semua request
+admin harus memakai token sesi hasil login di atas.
+
+Endpoint login dibatasi 10 percobaan per 5 menit per IP.
 
 ## Perintah
 
@@ -97,10 +193,12 @@ bun run start             # server tanpa watch
 bun run typecheck         # tsc --noEmit
 bun run db:push           # sinkronkan schema ke database (prisma db push)
 bun run db:generate       # prisma generate (ke @prisma/client)
-bun run db:seed           # seed dari snapshot
+bun run db:seed           # seed dari snapshot (+ akun admin dummy)
+bun run db:seed:admin     # kelola akun admin (-- list|create|set-password|set-role|remove)
 bun run db:studio         # Prisma Studio
 bun run content:snapshot  # ambil ulang konten dari frontend Vue
 bun run rekap:snapshot    # ekstrak ulang rekap dari PDF (butuh pdftotext)
+bun run wall:import       # import pesan dinding dari JSON (mengganti isi tabel)
 ```
 
 ## Endpoint
@@ -134,6 +232,9 @@ Base URL: `/api`
 | GET | `/games` | daftar game |
 | GET | `/games/:slug/scores?limit=` | leaderboard |
 | POST | `/games/:slug/scores` | `{ playerName, score }` |
+| POST | `/admin/login` | `{ email, password }` → token sesi (12 jam) |
+| GET | `/admin/me` | 🔒 info admin dari token sesi |
+| POST | `/admin/password` | 🔒 `{ currentPassword, newPassword }` → ganti password sendiri |
 | GET | `/admin/wall?status=` | 🔒 antrean moderasi |
 | PATCH | `/admin/wall/:id` | 🔒 `{ status: pending\|approved\|rejected }` |
 | DELETE | `/admin/wall/:id` | 🔒 hapus pesan |
@@ -141,8 +242,16 @@ Base URL: `/api`
 | POST | `/admin/banned-words` | 🔒 `{ word }` |
 | DELETE | `/admin/banned-words/:id` | 🔒 hapus kata |
 | GET | `/admin/stats` | 🔒 ringkasan jumlah data |
+| GET | `/admin/news?page=&limit=&status=&q=` | 🔒 daftar berita (admin) |
+| GET | `/admin/news/:id` | 🔒 detail berita (admin) |
+| POST | `/admin/news` | 🔒 buat berita |
+| PATCH | `/admin/news/:id` | 🔒 ubah berita |
+| DELETE | `/admin/news/:id` | 🔒 hapus berita |
+| GET | `/admin/news/tags` | 🔒 daftar tag |
+| POST | `/admin/news/tags` | 🔒 buat tag `{ label }` |
 
-🔒 = butuh header `Authorization: Bearer <ADMIN_TOKEN>`.
+🔒 = butuh header `Authorization: Bearer <tokenSesi>`, token dari
+`POST /api/admin/login` (email + password).
 
 Contoh:
 
@@ -151,7 +260,12 @@ curl localhost:4000/api/news?limit=3
 curl -X POST localhost:4000/api/wall \
   -H 'content-type: application/json' \
   -d '{"name":"Trishalover","message":"Semangat terus Trisha!"}'
-curl -H "Authorization: Bearer $ADMIN_TOKEN" \
+
+# login dulu untuk dapat token sesi
+TOKEN=$(curl -s -X POST localhost:4000/api/admin/login \
+  -H 'content-type: application/json' \
+  -d '{"email":"admin@tact.id","password":"tact12345"}' | jq -r .token)
+curl -H "Authorization: Bearer $TOKEN" \
   "localhost:4000/api/admin/wall?status=pending"
 ```
 
@@ -181,6 +295,12 @@ Model `Performances` terelasi ke `Setlist` (setlist yang dipentaskan), `Song`
 
 Data dinamis (dinding pesan, leaderboard, kata terlarang) dikelola lewat API
 dan **tidak** tertimpa proses seed karena seed hanya dipakai saat development.
+
+> **Catatan dinding pesan:** `bun run db:seed` **tidak** lagi mengosongkan
+> `wall_messages` (pesan dinding = data dinamis dari pengguna). Contoh pesan
+> hanya dibuat kalau tabelnya masih kosong. Untuk memuat data asli dari JSON:
+> `bun run wall:import` (default membaca `../fanbase-project/dist-ssr/message.json`,
+> akan **mengganti** seluruh isi tabel dengan status `approved`).
 
 ## Catatan
 

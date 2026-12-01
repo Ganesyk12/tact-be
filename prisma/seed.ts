@@ -9,6 +9,7 @@ import path from 'node:path'
 import 'dotenv/config'
 import { PrismaPg } from '@prisma/adapter-pg'
 import { PrismaClient } from '@prisma/client'
+import { hashPassword } from '../src/lib/password.ts'
 import { parseEventLine, parseIdDate } from './lib/parse.ts'
 
 type Content = {
@@ -112,6 +113,9 @@ const BIODATA_LABELS = [
 ]
 
 async function resetContent() {
+  // Catatan: `wall_messages` SENGAJA tidak dihapus.
+  // Pesan dinding = data dinamis dari pengguna, bukan konten seed.
+  // Kalau tabelnya kosong, contoh pesan dibuat di bawah.
   await prisma.$transaction([
     prisma.performanceSong.deleteMany(),
     prisma.performanceMember.deleteMany(),
@@ -139,7 +143,6 @@ async function resetContent() {
     prisma.galleryPhoto.deleteMany(),
     prisma.galleryCategory.deleteMany(),
     prisma.botAnswer.deleteMany(),
-    prisma.wallMessage.deleteMany(),
     prisma.bannedWord.deleteMany(),
     prisma.hashtag.deleteMany(),
     prisma.socialLink.deleteMany(),
@@ -447,29 +450,33 @@ async function main() {
     data: content.bannedWords.map((word) => ({ word })),
   })
 
-  // Contoh pesan dinding (approved) untuk uji tampilan
-  await prisma.wallMessage.createMany({
-    data: [
-      {
-        name: 'Trishalover',
-        message: 'Semangat terus Trisha! Kami selalu dukung dari jauh 💖',
-        status: 'approved',
-        approvedAt: new Date(),
-      },
-      {
-        name: 'ShaFan',
-        message: 'Karya lukisanmu keren banget, ditunggu karya berikutnya!',
-        status: 'approved',
-        approvedAt: new Date(),
-      },
-      {
-        name: 'TACT Team',
-        message: 'Selamat ulang tahun Trisha! Keep shining ✨',
-        status: 'approved',
-        approvedAt: new Date(),
-      },
-    ],
-  })
+  // Contoh pesan dinding (approved) untuk uji tampilan.
+  // Hanya dibuat kalau tabel masih kosong — pesan asli dari pengguna /
+  // hasil `bun run wall:import` tidak boleh ditimpa.
+  if ((await prisma.wallMessage.count()) === 0) {
+    await prisma.wallMessage.createMany({
+      data: [
+        {
+          name: 'Trishalover',
+          message: 'Semangat terus Trisha! Kami selalu dukung dari jauh 💖',
+          status: 'approved',
+          approvedAt: new Date(),
+        },
+        {
+          name: 'ShaFan',
+          message: 'Karya lukisanmu keren banget, ditunggu karya berikutnya!',
+          status: 'approved',
+          approvedAt: new Date(),
+        },
+        {
+          name: 'TACT Team',
+          message: 'Selamat ulang tahun Trisha! Keep shining ✨',
+          status: 'approved',
+          approvedAt: new Date(),
+        },
+      ],
+    })
+  }
 
   // Contoh leaderboard
   const monopoli = gameIds.get('monopoli')
@@ -480,6 +487,32 @@ async function main() {
         { gameId: monopoli, playerName: 'Rian', score: 7450 },
         { gameId: monopoli, playerName: 'Nadia', score: 6120 },
       ],
+    })
+  }
+
+  // ---- Akun admin dummy untuk login dashboard ----
+  // Kredensial di-hardcode di sini (bukan di .env) supaya tidak bocor lewat
+  // konfigurasi environment. Ganti password-nya dengan:
+  //   bun run db:seed:admin -- set-password <email> <password>
+  // atau dari dashboard admin (menu akun -> Ubah Password).
+  const dummyAdmins = [
+    { email: 'admin@tact.id', password: 'tact12345', role: 'admin' },
+    { email: 'editor@tact.id', password: 'tact12345', role: 'editor' },
+  ]
+
+  for (const dummy of dummyAdmins) {
+    const existing = await prisma.admin.findUnique({ where: { email: dummy.email } })
+    if (existing) {
+      // Akun sudah ada -> jangan sentuh passwordnya (bisa sudah diganti user).
+      await prisma.admin.update({ where: { id: existing.id }, data: { role: dummy.role } })
+      continue
+    }
+    await prisma.admin.create({
+      data: {
+        email: dummy.email,
+        passwordHash: await hashPassword(dummy.password),
+        role: dummy.role,
+      },
     })
   }
 
