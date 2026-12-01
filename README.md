@@ -211,6 +211,32 @@ bun run db:seed         # isi konten dari prisma/data/content.json
 bun run dev             # http://localhost:4000
 ```
 
+### Setup database di server / Supabase
+
+Urutannya (semua membaca `DATABASE_URL` dari `.env`):
+
+```sh
+bun install
+bun run db:push                        # sinkronkan schema (idempoten)
+bun run db:generate                    # generate Prisma Client
+bun run db:seed                        # isi konten + 2 akun admin dummy
+bun run wall:import                    # pesan dinding dari ../fanbase-project/dist-ssr/message.json
+bun run db:seed:admin -- admin@tact.id '<password-kuat>' admin   # set password admin
+```
+
+Catatan:
+
+- `bun run db:seed` **mengosongkan** tabel konten (berita, rekap, timeline,
+  event, galeri, …) lalu mengisi ulang dari snapshot — **tidak** menghapus
+  `wall_messages` dan `admins`.
+- `bun run wall:import` **mengganti** seluruh isi tabel `wall_messages`.
+- Pakai **Supabase (Supavisor transaction mode, port 5432)** sudah aman dengan
+  driver adapter. Kalau mau menambahkan `?pgbouncer=true` pada `DATABASE_URL`,
+  itu hanya mematikan cache prepared statement (tidak wajib).
+- Timezone sesi Supabase = **UTC**. Data tetap aman karena Prisma menulis UTC
+  ke kolom `timestamp without time zone` (lihat bagian "Zona waktu").
+- Ganti password akun dummy sebelum dipakai di production.
+
 > Project ini memakai `prisma db push` (tanpa folder migrations).
 > Client di-generate ke `node_modules/@prisma/client`, jadi di kode cukup
 > `import { PrismaClient } from '@prisma/client'`.
