@@ -1,0 +1,1084 @@
+{
+  "site": {
+    "brand": "TACT",
+    "domain": "TACT.id",
+    "tagline": "Fansite Jazzlyn Trisha · JKT48 Generasi 12",
+    "member": "Jazzlyn Agatha Trisha",
+    "memberShort": "Trisha",
+    "generation": "JKT48 Generasi 12",
+    "team": "Team Love",
+    "heroVideoUrl": null,
+    "heroCaption": "Jazzlyn Agatha Trisha · Team Love · 2026",
+    "birthdayAt": "2027-02-16T00:00:00+07:00",
+    "calendarEmbedUrl": "https://calendar.google.com/calendar/embed?src=trishalandd%40gmail.com&ctz=Asia%2FJakarta&mode=MONTH"
+  },
+  "nav": [
+    {
+      "label": "Home",
+      "to": "/"
+    },
+    {
+      "label": "News",
+      "to": "/news"
+    },
+    {
+      "label": "About",
+      "to": "/about"
+    },
+    {
+      "label": "Corner",
+      "to": "/corner"
+    },
+    {
+      "label": "Schedule",
+      "to": "/schedule"
+    }
+  ],
+  "socials": [
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/jkt48.trisha/",
+      "icon": "/images/sosmed1.png"
+    },
+    {
+      "label": "Threads",
+      "url": "https://www.threads.net/@jkt48.trisha",
+      "icon": "/images/sosmed2.png"
+    },
+    {
+      "label": "X / Twitter",
+      "url": "https://x.com/JTrisha_JKT48",
+      "icon": "/images/sosmed3.png"
+    },
+    {
+      "label": "TikTok",
+      "url": "https://www.tiktok.com/@jkt48.trisha",
+      "icon": "/images/sosmed4.png"
+    },
+    {
+      "label": "IDN App",
+      "url": "https://www.idn.app/jkt48_trisha",
+      "icon": "/images/sosmed5.png"
+    },
+    {
+      "label": "Showroom",
+      "url": "https://www.showroom-live.com/r/JKT48_Trisha",
+      "icon": "/images/sosmed6.png"
+    }
+  ],
+  "hashtags": [
+    {
+      "tag": "#TrishAfternoon",
+      "description": "Hashtag yang digunakan setiap sore hari untuk berbagi kehangatan bersama Trisha.",
+      "searchQuery": null,
+      "showInFooter": true,
+      "sortOrder": 0
+    },
+    {
+      "tag": "#TrishArt",
+      "description": "Digunakan untuk mengumpulkan berbagai karya dan kreativitas dari Trisha.",
+      "searchQuery": null,
+      "showInFooter": true,
+      "sortOrder": 1
+    },
+    {
+      "tag": "#Trisaturday",
+      "description": "Dipakai setiap hari Sabtu untuk posting keseruan weekend bersama Trisha!",
+      "searchQuery": null,
+      "showInFooter": true,
+      "sortOrder": 2
+    },
+    {
+      "tag": "#WannaSeeTrisha",
+      "description": "Untuk momen video call bareng Trisha — Wanna See Trisha!",
+      "searchQuery": null,
+      "showInFooter": true,
+      "sortOrder": 3
+    },
+    {
+      "tag": "#Trishaur",
+      "description": "Untuk berbagi momen sahur bersama Trisha di bulan Ramadhan.",
+      "searchQuery": null,
+      "showInFooter": true,
+      "sortOrder": 4
+    },
+    {
+      "tag": "#Trishelca",
+      "description": "Tempat Trisha membagikan foto-foto selfienya yang menggemaskan!",
+      "searchQuery": null,
+      "showInFooter": true,
+      "sortOrder": 5
+    },
+    {
+      "tag": "#CallTrisha",
+      "description": "Untuk momen video call bareng Trisha — Call Trisha!",
+      "searchQuery": null,
+      "showInFooter": true,
+      "sortOrder": 6
+    },
+    {
+      "tag": "#RuangBermain",
+      "description": "Untuk memberikan semangat dan dukungan kepada Trisha, seperti ruang bermain bersama!",
+      "searchQuery": null,
+      "showInFooter": true,
+      "sortOrder": 7
+    },
+    {
+      "tag": "#Inshastory",
+      "description": "Untuk membalas atau membagikan pesan spesial dari Trisha pada private message!",
+      "searchQuery": null,
+      "showInFooter": true,
+      "sortOrder": 8
+    },
+    {
+      "tag": "#Apre21Oshi",
+      "description": "Hashtag dukungan untuk @JTrisha_JKT48 setiap tanggal 21!",
+      "searchQuery": "#Apre21Oshi @JTrisha_JKT48",
+      "showInFooter": false,
+      "sortOrder": 9
+    }
+  ],
+  "profile": {
+    "bio": [
+      "Hellooowww~ 🌻 Aku Jazzlyn Agatha Trisha, tapi panggil aja aku Trisha biar lebih akrab yaa! 💫💖 Aku lahir tanggal 16 Februari 2011 di Jakarta, masih 15 tahun tapi udah siap banget buat ngejar mimpi aku di JKT48!! YEAYYY 🎉💪",
+      "Aku tuh anaknya ceria, rame, tapi juga lembut hati (ciee hehe). Aku suka banget melukis, baca buku sambil denger musik, dan pastinya dance, soalnya dari situ aku bisa nunjukin perasaan aku ke semua orang 🩰🎨📚",
+      "Oh iyaaa, aku juga punya sisi unik nih! Aku suka sama ular, serigala, dan kucing 🐍🐺🐱 mereka tuh keren banget, kuat tapi elegan, kayak semangat yang pengen aku bawa di JKT48! 💫💗",
+      "Aku percaya kalau setiap langkah kecil bisa nganter kita makin deket ke mimpi! 🔍✨ Jadi, doain aku terus yaa supaya bisa kasih yang terbaik dan bikin kalian bangga! Love u all~ 💖"
+    ],
+    "biodata": [
+      {
+        "icon": "📅",
+        "label": "16 Februari 2011"
+      },
+      {
+        "icon": "🧍🏻‍♀️",
+        "label": "161 cm"
+      },
+      {
+        "icon": "💉",
+        "label": "Gol. Darah O"
+      },
+      {
+        "icon": "📍",
+        "label": "Jakarta, Indonesia"
+      },
+      {
+        "icon": "♒",
+        "label": "Aquarius"
+      },
+      {
+        "icon": "🎨",
+        "label": "Melukis"
+      }
+    ],
+    "funfacts": [
+      "🎨 Trisha suka warna hitam, biru, coklat, dan hijau.",
+      "🎐 Pencinta film Ghibli.",
+      "🍣 Suka sashimi.",
+      "🎧 K-Pop favorit: Enhypen, Treasure, BND, ZB1.",
+      "🎼 Genre favorit: RnB & klasik.",
+      "👻 Suka film zombie, monster, dan horor.",
+      "🎾 Hobi: tenis & berenang.",
+      "🐱 Bias Enha: Jungwon, Jake, Jay.",
+      "🧢 Bias BND: Leehan & Taesan.",
+      "🍫 Ice cream favorit: dark chocolate.",
+      "🔮 Suka Jujutsu Kaisen & Megumi.",
+      "🧠 MBTI: INTJ.",
+      "🤝 Love language: Acts of Service.",
+      "🍍 Kue favorit: nastar.",
+      "🍜 Tim bubur tidak diaduk.",
+      "👶 Anak bungsu.",
+      "🎒 Wajib bawa: topi, masker, parfum.",
+      "👕 Ukuran baju: S/M.",
+      "🤸‍♀️ Bakat unik: tangan bisa muter 360°.",
+      "🔴 Fans Manchester United."
+    ],
+    "journey": [
+      {
+        "year": "2023",
+        "title": "The Beginning",
+        "image": "/images/kabesha1.jpg",
+        "text": "First Kabesha moment, when Trisha started her journey as a trainee."
+      },
+      {
+        "year": "2026",
+        "title": "The Growth",
+        "image": "/images/kabesha2.jpg",
+        "text": "A brighter smile, stronger presence, Trisha as a regular member."
+      },
+      {
+        "year": "2026",
+        "title": "Team Love",
+        "image": "/images/kabesha3.jpg",
+        "text": "Keep shining, keep growing, Trisha’s journey continues 💖"
+      }
+    ],
+    "rekapStats": [
+      {
+        "label": "Show",
+        "value": 110
+      },
+      {
+        "label": "Setlist",
+        "value": 7
+      },
+      {
+        "label": "Unit Songs",
+        "value": 13
+      }
+    ],
+    "setlists": [
+      {
+        "title": "Pajama Drive",
+        "imageUrl": "/images/pajama.png",
+        "frontLabel": "55 kali\nPajama Drive",
+        "showCount": 55,
+        "shonichiDate": "2024-05-30",
+        "globalCenterDate": "2025-05-03",
+        "sortOrder": 0,
+        "details": [
+          {
+            "label": "Shonichi",
+            "value": "30 Mei 2024",
+            "sortOrder": 0
+          },
+          {
+            "label": "Global Center",
+            "value": "3 Mei 2025",
+            "sortOrder": 1
+          },
+          {
+            "label": "Unit Song",
+            "value": "Tenshi no Shippo",
+            "sortOrder": 2
+          },
+          {
+            "label": "Show",
+            "value": "55 kali",
+            "sortOrder": 3
+          }
+        ]
+      },
+      {
+        "title": "Aitakatta",
+        "imageUrl": "/images/aitakatta.png",
+        "frontLabel": "39 kali\nAitakatta",
+        "showCount": 39,
+        "shonichiDate": "2024-02-16",
+        "globalCenterDate": "2025-05-10",
+        "sortOrder": 1,
+        "details": [
+          {
+            "label": "Shonichi",
+            "value": "16 Februari 2024",
+            "sortOrder": 0
+          },
+          {
+            "label": "Global Center",
+            "value": "10 Mei 2025",
+            "sortOrder": 1
+          },
+          {
+            "label": "Unit Songs",
+            "value": "Koi No Plan, Revolusi Rio, Senaka Kara Dakishimete, Nageki no Figure, dan Nagisa no Cherry",
+            "sortOrder": 2
+          },
+          {
+            "label": "Show",
+            "value": "39 kali",
+            "sortOrder": 3
+          }
+        ]
+      },
+      {
+        "title": "Cara Meminum Ramune",
+        "imageUrl": "/images/ramune.png",
+        "frontLabel": "6 kali\nCara Meminum Ramune",
+        "showCount": 6,
+        "shonichiDate": "2025-07-17",
+        "globalCenterDate": null,
+        "sortOrder": 2,
+        "details": [
+          {
+            "label": "Shonichi",
+            "value": "17 Juli 2025",
+            "sortOrder": 0
+          },
+          {
+            "label": "Unit Song",
+            "value": "Finland Miracle, Cross, Dachou",
+            "sortOrder": 1
+          },
+          {
+            "label": "Show",
+            "value": "6 kali",
+            "sortOrder": 2
+          }
+        ]
+      },
+      {
+        "title": "Sambil Menggandeng Erat Tanganku",
+        "imageUrl": "/images/twt.png",
+        "frontLabel": "1 kali\nSambil Menggandeng Erat Tanganku",
+        "showCount": 1,
+        "shonichiDate": "2026-01-24",
+        "globalCenterDate": null,
+        "sortOrder": 3,
+        "details": [
+          {
+            "label": "Shonichi",
+            "value": "24 Januari 2026",
+            "sortOrder": 0
+          },
+          {
+            "label": "Unit Song",
+            "value": "Wimbledon e Tsureteitte dan Choco no Yukue",
+            "sortOrder": 1
+          },
+          {
+            "label": "Show",
+            "value": "1 kali",
+            "sortOrder": 2
+          }
+        ]
+      },
+      {
+        "title": "Kira kira girls",
+        "imageUrl": "/images/kkg.png",
+        "frontLabel": "3 kali\nKira kira girls",
+        "showCount": 3,
+        "shonichiDate": "2025-11-21",
+        "globalCenterDate": null,
+        "sortOrder": 4,
+        "details": [
+          {
+            "label": "Shonichi",
+            "value": "21 November 2025",
+            "sortOrder": 0
+          },
+          {
+            "label": "Unit Songs",
+            "value": "Gomen Ne, Jewel",
+            "sortOrder": 1
+          },
+          {
+            "label": "Show",
+            "value": "3 kali",
+            "sortOrder": 2
+          }
+        ]
+      },
+      {
+        "title": "Itadaki Love",
+        "imageUrl": "/images/teamlove.png",
+        "frontLabel": "1 kali\nItadaki Love",
+        "showCount": 1,
+        "shonichiDate": "2026-04-25",
+        "globalCenterDate": null,
+        "sortOrder": 5,
+        "details": [
+          {
+            "label": "Shonichi",
+            "value": "25 April 2026",
+            "sortOrder": 0
+          },
+          {
+            "label": "Unit Song",
+            "value": "Hatsukoi Dorobou",
+            "sortOrder": 1
+          },
+          {
+            "label": "Show",
+            "value": "1 kali",
+            "sortOrder": 2
+          }
+        ]
+      },
+      {
+        "title": "Renai Kinshi Jourei",
+        "imageUrl": "/images/renai-kinshi-jourei.jpg",
+        "frontLabel": "19 kali\nRenai Kinshi Jourei",
+        "showCount": 19,
+        "shonichiDate": "2024-01-25",
+        "globalCenterDate": null,
+        "sortOrder": 6,
+        "details": [
+          {
+            "label": "Shonichi",
+            "value": "25 Januari 2024",
+            "sortOrder": 0
+          },
+          {
+            "label": "Unit Song",
+            "value": "Squall No Aida ni, Manatsu Christmas Rose",
+            "sortOrder": 1
+          },
+          {
+            "label": "Show",
+            "value": "19 kali",
+            "sortOrder": 2
+          }
+        ]
+      }
+    ],
+    "heroSlides": [
+      {
+        "label": "Video Call",
+        "title": "Love Dream Passion — Music Video Behind The Scenes",
+        "lines": [
+          "Jumat, 17 April 2026 • 16.30 – 20.30 WIB"
+        ],
+        "image": "/images/heroabout1.webp"
+      },
+      {
+        "label": "Meet & Greet",
+        "title": "Personal Meet and Greet Festival: LOVE DREAM PASSION",
+        "lines": [
+          "Sabtu, 23 Mei 2026 • 10.00 – 11.00 WIB",
+          "Sabtu, 23 Mei 2026 • 11.00 – 12.00 WIB",
+          "Sabtu, 23 Mei 2026 • 17.00 – 18.00 WIB",
+          "Sabtu, 23 Mei 2026 • 18.00 – 19.00 WIB"
+        ],
+        "image": "/images/heroabout2.webp"
+      },
+      {
+        "label": "2-Shot",
+        "title": "Personal Meet and Greet Festival: LOVE DREAM PASSION",
+        "lines": [
+          "Sabtu, 23 Mei 2026 • 15.00 – 16.00 WIB",
+          "Sabtu, 23 Mei 2026 • 16.00 – 17.00 WIB"
+        ],
+        "image": "/images/heroabout3.webp"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "title": "Gen12 Announcement",
+      "desc": "<b>18 November 2023</b> - Trisha pertama kali diperkenalkan di Event Jak Japan Matsuri 2023! 💫",
+      "img": "/images/tlgen12.jpg"
+    },
+    {
+      "title": "Concert Anniv 12th",
+      "desc": "<b>17 Desember 2023</b> - Trisha tampil dalam konser ulang tahun JKT48 ke-12! 🎉",
+      "img": "/images/tlanniv12.jpg"
+    },
+    {
+      "title": "Shonichi Theater",
+      "desc": "<b>16 Februari 2024</b> - Trisha tampil pertama kali di teater JKT48 sekaligus merayakan Ulang Tahun ke-13 Trisha! #MalarzaWithTrisha #TrishaGrows13 🌟",
+      "img": "/images/tlshonichiteater.jpg"
+    },
+    {
+      "title": "Shonichi Off air",
+      "desc": "<b>4 Mei 2024</b> - Penampilan off air pertama Trisha di Event Panggung Panas Pekanbaru. 🎤",
+      "img": "/images/tlshonichioffair.jpg"
+    },
+    {
+      "title": "First MNG",
+      "desc": "<b>11 Mei 2024</b> - Meet and Greet pertama Trisha dengan fans di Event Spring Has Come! 💬",
+      "img": "/images/tlfirstmng.jpg"
+    },
+    {
+      "title": "Shonichi Pajama",
+      "desc": "<b>30 Mei 2024</b> - Debut Trisha dalam setlist Pajama Drive. 💃",
+      "img": "/images/tlshonichipajama.jpg"
+    },
+    {
+      "title": "First MV",
+      "desc": "<b>20 Agustus 2024</b> - Trisha tampil di MV pertamanya bersama JKT48! MV Belalang yang Membangkang 🎬",
+      "img": "/images/tlfirstmv.jpg"
+    },
+    {
+      "title": "Second MNG",
+      "desc": "<b>28 September 2024</b> - Meet and Greet kedua Trisha dengan suasana hangat. Road to Sousenkyo 💖",
+      "img": "/images/tlsecondmng.jpg"
+    },
+    {
+      "title": "First OFC Event",
+      "desc": "<b>30 September 2024</b> - Trisha hadir di event OFC pertamanya! Sudden Versus 💫",
+      "img": "/images/tlfirstofc.jpg"
+    },
+    {
+      "title": "Second OFC Event",
+      "desc": "<b>28 Januari 2025</b> - Trisha kembali hadir di event OFC keduanya! Seru-seruan bareng, PINS & WINS: Bowling🎳",
+      "img": "/images/tlsecondofc.jpg"
+    },
+    {
+      "title": "Third MNG",
+      "desc": "<b>8 Februari 2025</b> - Trisha kembali menyapa fans di MNG ketiga! #KuSangatSuka 😊",
+      "img": "/images/tlthirdmng.jpg"
+    },
+    {
+      "title": "Second Birthday",
+      "desc": "<b>23 Februari 2025</b> - Show ulang tahun ke-2 Trisha yang penuh kejutan! #DreamsToDest1n4tion #MagicAcademy 🎂",
+      "img": "/images/tlsecondbd.jpg"
+    },
+    {
+      "title": "Center Pajama",
+      "desc": "<b>3 Mei 2025</b> - Trisha tampil sebagai Global Center di Pajama Drive! 🌟",
+      "img": "/images/tlcenterpajama.jpg"
+    },
+    {
+      "title": "Center Aitakatta",
+      "desc": "<b>10 Mei 2025</b> - Trisha jadi Global center untuk Aitakatta! 💥",
+      "img": "/images/tlcenteraitakatta.jpg"
+    },
+    {
+      "title": "Shonichi Ramune",
+      "desc": "<b>17 Juli 2025</b> - Trisha tampil perdana di setlist Cara Meminum Ramune #TrishaYatraKatha😊",
+      "img": "/images/tlshonichiramune.jpg"
+    },
+    {
+      "title": "Third OFC Event",
+      "desc": "<b>26 Agustus 2025</b> - OFC event ketiga bareng Trisha! Sudden Versus #3 siap bikin suasana makin seru! 💫",
+      "img": "/images/tlthirdofc.jpg"
+    },
+    {
+      "title": "Trisha Naik Inti",
+      "desc": "<b>25 Oktober 2025</b> - Pada event Meet and Greet Sister Reunion, Trisha resmi dipromosikan sebagai member inti. Terima kasih atas dukungan semua pihak 🤍",
+      "img": "/images/tlannouninti.jpg"
+    },
+    {
+      "title": "Shonichi Kira kira girls",
+      "desc": "<b>21 November 2025</b> - Shonichi Kira-Kira Girls! Trisha akhirnya memulai langkah barunya di panggung penuh cahaya ini! 🌟",
+      "img": "/images/tlshonichikkg.jpg"
+    }
+  ],
+  "news": [
+    {
+      "slug": "frontline-12-seconds",
+      "n": 11,
+      "title": "Trisha Jadi Frontline di MV “12 Seconds” JKT48",
+      "date": "25 April 2026",
+      "tag": "Berita",
+      "image": "/images/trishanews11.jpg",
+      "excerpt": "MV “12 Seconds” menjadi langkah awal dimulainya...",
+      "body": [
+        "MV “12 Seconds” menjadi langkah awal dimulainya setlist Team Love yang memperkenalkan deretan member dengan konsep yang fresh dan ceria. Video musik ini menampilkan kolaborasi dari Alya Amanda, Anindya Ramadhani, Aurellia, Aurhel Alana, Cathleen Nixie, Celline Thefani, Cynthia Yaputera, Fiony Alveria, Fritzy Rosmerian, Grace Octaviani, Hillary Abigail, Indah Cahya, Jazzlyn Trisha, Michelle Alexandra, dan Nayla Suji. Kehadiran mereka dalam satu karya menciptakan nuansa yang penuh warna sekaligus menjadi pembuka perjalanan baru bagi Team Love.",
+        "Salah satu hal yang membuat MV ini terasa spesial adalah posisi Jazzlyn Trisha yang mendapatkan blocking nomor 3 dan masuk dalam jajaran front line. Dalam formasi tersebut, Trisha tampil berdampingan dengan Fiony Alveria, Michelle Alexandra, dan Fritzy Rosmerian. Penempatan ini menegaskan peran penting Trisha dalam keseluruhan penampilan, sekaligus memperlihatkan chemistry kuat di antara para member yang berada di garis depan.",
+        "Di dalam MV “12 Seconds”, pesona Trisha terlihat begitu menonjol dengan ekspresi yang menggemaskan dan energi yang ceria. Salah satu momen yang mencuri perhatian adalah saat ia tampil dengan konsep unik sebagai “raksasa” yang tetap terlihat kawaii. Perpaduan antara konsep visual yang playful dan karakter Trisha yang natural membuat penampilannya terasa ikonik dan mudah diingat oleh para penggemar.",
+        "Terima kasih untuk semua dukungan yang sudah diberikan oleh para fans selama ini. Perjalanan masih panjang, yuk terus dukung Trisha dan JKT48 bareng-bareng! 🚀✨"
+      ]
+    },
+    {
+      "slug": "request-hour-rhenai-kinshi-jourei",
+      "n": 10,
+      "title": "Trisha & “Rhenai Kinshi Jourei” di Request Hour JKT48",
+      "date": "15 April 2026",
+      "tag": "Berita",
+      "image": "/images/trishanews10.jpg",
+      "excerpt": "Dalam rangka menyambut event Request Hour JKT48...",
+      "body": [
+        "Dalam rangka menyambut event Request Hour JKT48, para penggemar kembali menunjukkan antusiasme tinggi melalui sistem voting yang telah disediakan. Fans dapat memberikan suara mereka dengan menggunakan kode vote yang diperoleh dari berbagai aktivitas resmi, seperti pembelian 2-shot, meet and greet, pertunjukan teater, hingga layanan video call. Sistem ini menjadi cara utama bagi fans untuk mendukung lagu favorit mereka agar mendapatkan peringkat terbaik di acara tersebut.",
+        "Fanbase Trisha turut mengambil peran aktif dalam momentum ini dengan mengajak seluruh pendukungnya untuk memusatkan vote pada lagu Rhenai Kinshi Jourei. Kampanye ini dilakukan secara terorganisir melalui berbagai platform komunitas, dengan harapan dapat mengangkat posisi lagu tersebut dalam peringkat Request Hour. Ajakan ini tidak hanya sekadar bentuk dukungan, tetapi juga menjadi simbol kekompakan dan dedikasi para fans terhadap idol yang mereka dukung.",
+        "Menariknya, upaya ini tidak dilakukan sendirian. Fanbase Trisha menjalin aliansi dengan dua fanbase lainnya, yaitu fanbase Lana dan Kimmy, untuk memperkuat perolehan vote bagi lagu tersebut. Kolaborasi lintas fanbase ini diharapkan mampu meningkatkan peluang kemenangan, sekaligus menunjukkan solidaritas antar komunitas fans dalam mendukung karya yang sama. Dengan semangat kebersamaan ini, lagu “Rhenai Kinshi Jourei” diharapkan dapat meraih hasil terbaik di Request Hour tahun ini.",
+        "Terima kasih untuk semua dukungan yang sudah diberikan oleh para fans selama ini. Perjalanan masih panjang, yuk terus dukung Trisha dan JKT48 bareng-bareng! 🚀✨"
+      ]
+    },
+    {
+      "slug": "launching-birthday-tshirt",
+      "n": 9,
+      "title": "Launching Birthday T-Shirt Trisha: Trishaland Adakan Giveaway👕",
+      "date": "25 Januari 2026",
+      "tag": "Merch",
+      "image": "/images/trishanews9.jpg",
+      "excerpt": "Trishaland turut mengadakan giveaway sebanyak 2 BDTS Trisha untuk para penggemar💕",
+      "body": [
+        "Akhirnya yang ditunggu-tunggu, Birthday T-Shirt (BDTS) Trisha resmi diluncurkan pada 24 Januari 2026. Merchandise spesial ini menjadi bagian dari perayaan ulang tahun Trisha dan dapat dipesan melalui sistem pre-order hingga 6 Februari 2026. Para penggemar diimbau untuk tidak melewatkan kesempatan ini dan ikut menyamakan BDTS saat STS Trisha sebagai bentuk dukungan dan perayaan bersama.",
+        "BDTS Trisha tidak hanya hadir sebagai merchandise, tetapi juga menyimpan makna perjalanan karier yang tergambar melalui deretan angka penting. Dimulai dari 18/11/23 sebagai debut Trisha sebagai JKT48 Trainee, dilanjutkan 17/12/23 debut perform di konser anniversary, 16/02/24 debut setlist Aitakatta bersama Generasi 11, hingga 30/05/24 shonichi Pajama Drive. Perjalanan tersebut berlanjut dengan pencapaian 03/05/25 sebagai Global Center di Pajama Drive, 10/05/25 Global Center di Aitakatta, 17/07/25 shonichi setlist reguler Ramune, 25/10/25 promosi sebagai member reguler, dan ditutup dengan 21/11/25 shonichi KiraKira Girls.",
+        "Sebagai bagian dari kemeriahan peluncuran ini, Trishaland turut mengadakan giveaway sebanyak 2 BDTS Trisha untuk para penggemar. Giveaway ini diharapkan dapat menjadi bentuk apresiasi kepada fans yang terus mendukung perjalanan Trisha hingga saat ini. Syarat dan ketentuan giveaway dapat dilihat di sini.💕",
+        "Terima kasih untuk semua dukungan yang sudah diberikan oleh para fans selama ini. Perjalanan masih panjang, yuk terus dukung Trisha dan JKT48 bareng-bareng! 🚀✨"
+      ]
+    },
+    {
+      "slug": "shonichi-sambil-menggandeng",
+      "n": 8,
+      "title": "Trisha shonichi setlist Sambil Menggadeng Erat Tanganku✨",
+      "date": "24 Januari 2026",
+      "tag": "Show",
+      "image": "/images/trishanews8.jpg",
+      "excerpt": "Trisha resmi menjalani shonichi setlist Sambil Menggandeng Erat Tanganku 💕",
+      "body": [
+        "Trisha resmi menjalani shonichi setlist Sambil Menggandeng Erat Tanganku, menandai babak baru dalam perjalanan kariernya bersama JKT48. Penampilan perdana ini menjadi momen penting bagi Trisha untuk menunjukkan perkembangan serta kematangannya di atas panggung, sekaligus memperkuat posisinya dalam setlist tersebut.",
+        "Setlist Sambil Menggandeng Erat Tanganku dikenal dengan nuansa emosional dan kedekatan yang kuat antara member dan penonton. Melalui shonichi ini, Trisha berhasil membawakan setiap lagu dengan penuh penghayatan, menghadirkan atmosfer hangat yang membuat pertunjukan terasa lebih hidup dan berkesan bagi para penggemar yang hadir.",
+        "Shonichi ini pun mendapat sambutan positif dari fans, yang melihatnya sebagai langkah lanjutan dari perjalanan Trisha setelah berbagai pencapaian sebelumnya. Kehadiran Trisha dalam setlist Sambil Menggandeng Erat Tanganku diharapkan dapat terus berkembang dan menghadirkan penampilan-penampilan terbaik di kesempatan berikutnya.💕",
+        "Terima kasih untuk semua dukungan yang sudah diberikan oleh para fans selama ini. Perjalanan masih panjang, yuk terus dukung Trisha dan JKT48 bareng-bareng! 🚀✨"
+      ]
+    },
+    {
+      "slug": "team-love-jkt48-fight",
+      "n": 7,
+      "title": "Trisha akan menjadi bagian Team Love: JKT48 Fight💕",
+      "date": "20 Desember 2025",
+      "tag": "Berita",
+      "image": "/images/trishanews7.jpg",
+      "excerpt": "Trisha diumumkan sebagai salah satu member yang tergabung dalam Team Love💕",
+      "body": [
+        "JKT48 resmi memperkenalkan tagline baru bertajuk JKT48 FIGHT yang menandai semangat dan arah baru grup. Tagline ini diperkenalkan pada acara Konser Graduation Shania Gracia sekaligus Konser Anniversary JKT48, yang menjadi momen penting dalam perjalanan grup.",
+        "Dalam era JKT48 FIGHT, JKT48 membagi para member ke dalam tiga tim utama, yaitu Team Love, Team Dream, dan Team Passion. Pembagian ini dilakukan untuk menampilkan karakter, warna, dan energi yang berbeda dari setiap tim dalam berbagai kegiatan JKT48 ke depannya.",
+        "Pada pengumuman tersebut, Trisha diumumkan tergabung dalam Team Love. Ia berada satu tim bersama Alya, Anindya, Nayla, Lia, Lana, Cathy, Elin, Cynthia, Fiony, Fritzy, Gracie, Lily, Indah, dan Michie, yang siap membawa nuansa hangat dan penuh emosi khas Team Love di era baru JKT48.💕",
+        "Terima kasih untuk semua dukungan yang sudah diberikan oleh para fans selama ini. Perjalanan masih panjang, yuk terus dukung Trisha dan JKT48 bareng-bareng! 🚀✨"
+      ]
+    },
+    {
+      "slug": "shonichi-kira-kira-girls",
+      "n": 6,
+      "title": "Trisha shonichi setlist kira kira girls✨",
+      "date": "21 November 2025",
+      "tag": "Show",
+      "image": "/images/trishanews6.jpg",
+      "excerpt": "Shonichi pertunjukan setlist Kira Kira Girls berlangsung lancar 💕",
+      "body": [
+        "Hari pertama pertunjukan setlist Kira Kira Girls menampilkan rangkaian lagu yang berlangsung sesuai susunan acara. Show dibuka dengan empat lagu awal, yaitu Indahnya Senyum Manismu, Aishiteraburu!, Sakura Kita Makan Bersama, dan Laptime Masa Remaja. Setelah itu, bagian unit dimulai dengan Candy yang dibawakan oleh Jemima, Intan, dan Lily, disusul Hubungan Kau dan Aku oleh Oline dan Erine.",
+        "Unit berikutnya, Natasha yang Kucinta, diisi oleh Delynn, Nachia, dan Auwia, kemudian dilanjutkan oleh Maafkan Hai Permataku yang dibawakan Trisha bersama Kimmy, Ekin, dan Giaa. Setelah rangkaian unit selesai, show berlanjut ke 100 Meter ke Minimarket, kemudian Adyth dengan monolog oleh Erine sebagai pengantar.",
+        "Menjelang akhir pertunjukan, setlist kembali diisi dengan lagu-lagu format full team, yaitu Cool Girl, Apakah Kau Melihat Mentari Senja?, Masa Depan yang Menyilaukan Mata, Everyday, Kachuusha, dan Gadis Remaja. Show ditutup dengan lagu penutup yang selalu berganti, dan pada hari pertama dibawakan Cowok Durian.💕",
+        "Terima kasih untuk semua dukungan yang sudah diberikan oleh para fans selama ini. Perjalanan masih panjang, yuk terus dukung Trisha dan JKT48 bareng-bareng! 🚀✨"
+      ]
+    },
+    {
+      "slug": "gen-12-second-anniversary",
+      "n": 5,
+      "title": "The celebration of Generation 12’s second anniversary✨",
+      "date": "18 November 2025",
+      "tag": "Event",
+      "image": "/images/trishanews5.jpg",
+      "excerpt": "Perayaan 2nd Anniversary Generation 12 berlangsung ceria dengan berbagai momen penuh kehangatan",
+      "body": [
+        "Perayaan 2nd Anniversary Generation 12 berlangsung ceria dengan berbagai momen penuh kehangatan yang dibagikan para anggota melalui konten dan aktivitas khusus untuk menandai dua tahun perjalanan mereka. Sejak awal, para member Gen 12 menyampaikan ucapan dan kesan yang membuat suasana perayaan terasa meriah meski tidak dilaksanakan di teater. Antusiasme para penggemar terlihat dari respons yang ramai dan penuh dukungan.",
+        "Suasana perayaan semakin hidup dengan interaksi yang terjadi di media sosial. Unggahan foto, video, hingga cerita-cerita ringan dari para member memberi warna tersendiri dalam anniversary kali ini. Fans juga turut membagikan pesan, editan, dan momen favorit mereka selama dua tahun Gen 12, menciptakan atmosfer yang hangat dan menggembirakan di berbagai platform.",
+        "Anniversary kedua ini menjadi kesempatan bagi Generation 12 untuk merayakan pencapaian mereka sejauh ini sekaligus menunjukkan rasa terima kasih kepada para pendukung mereka. Meski tidak digelar di lokasi tertentu, momen perayaan tetap terasa spesial berkat antusiasme kedua belah pihak. Semangat ceria dan optimisme Gen 12 pun menjadi penutup yang mempermanis perjalanan dua tahun mereka dan membuka harapan baru untuk tahun berikutnya.💕",
+        "Terima kasih untuk semua dukungan yang sudah diberikan oleh para fans selama ini. Perjalanan masih panjang, yuk terus dukung Trisha dan JKT48 bareng-bareng! 🚀✨"
+      ]
+    },
+    {
+      "slug": "promosi-anggota-inti",
+      "n": 1,
+      "title": "Trisha dipromosikan sebagai anggota inti JKT48✨",
+      "date": "25 Oktober 2025",
+      "tag": "Berita",
+      "image": "/images/trishanews4.jpg",
+      "excerpt": "Pada acara Meet and Greet Sister Reunion, Trisha dan...",
+      "body": [
+        "Pada acara Meet and Greet Sister Reunion, Trisha dan seluruh Generasi 12 resmi dipromosikan menjadi anggota inti 💕 Kami dengan bangga dan penuh kebahagiaan ingin mengucapkan SELAMAT! untuk Trisha yang akhirnya resmi menjadi anggota inti JKT48! ✨🎉 Keputusan ini berlaku terhitung sejak 1 Januari 2026.",
+        "Sejak awal bergabung, Trisha selalu nunjukkin kerja keras, semangat yang nggak pernah padam, dan perkembangan yang bikin kami semua bangga banget. Dari performa panggung yang selalu all-out, interaksi hangat bareng fans, sampai kontribusinya dalam berbagai kegiatan JKT48. Semuanya bukti kalau Trisha memang pantas berdiri di posisi ini! 💪❤️",
+        "Semoga Trisha terus bersinar lebih terang lagi, tetap jadi energi positif di JKT48, dan makin dicintai banyak orang lewat perjalanan kariernya ke depan. Kami akan selalu support kamu, Sha! 🌟💕",
+        "Terima kasih untuk semua dukungan yang sudah diberikan oleh para fans selama ini. Perjalanan masih panjang, yuk terus dukung Trisha dan JKT48 bareng-bareng! 🚀✨"
+      ]
+    },
+    {
+      "slug": "cosplay-bunga-matahari",
+      "n": 2,
+      "title": "Trisha cosplay bunga matahari🌻",
+      "date": "15 Oktober 2025",
+      "tag": "Video Call",
+      "image": "/images/trishanews3.jpg",
+      "excerpt": "Trisha tampil lucu dan ceria dengan cosplay bunga matahari...",
+      "body": [
+        "Trisha tampil lucu dan ceria dengan cosplay bunga matahari saat sesi video call! 🌻✨ Senyum lebarnya dan gaya playful yang ia tunjukkan bikin fans langsung jatuh hati. Penampilan kreatif itu jadi salah satu momen paling berkesan di hari itu karena begitu memancarkan keceriaan khas Trisha.",
+        "Banyak penggemar langsung heboh di media sosial, ngasih komentar gemas dan pujian tak henti-henti. Kostum berwarna cerah yang ia kenakan seolah jadi simbol energi positif yang selalu dibawanya ke setiap pertemuan dengan fans. Makin dilihat, makin bikin senyum sendiri karena vibes-nya benar-benar menyenangkan! 💛",
+        "Penampilan unik ini juga menjadi bukti bahwa Trisha terus menemukan cara untuk tampil menonjol dan menunjukkan perkembangan positif di setiap kesempatan. Dengan pesona ceria yang dimilikinya, tidak heran jika ia semakin dicintai dan mendapat dukungan yang semakin besar. Semoga ke depannya Trisha terus bersinar dan menghadirkan banyak momen tak terlupakan lainnya! 🌟💕",
+        "Terima kasih untuk semua dukungan yang sudah diberikan oleh para fans selama ini. Perjalanan masih panjang, yuk terus dukung Trisha dan JKT48 bareng-bareng! 🚀✨"
+      ]
+    },
+    {
+      "slug": "teri-makasih-eajpark",
+      "n": 3,
+      "title": "Teri Makasih dinotice eajpark🐟",
+      "date": "25 Juli 2025",
+      "tag": "Sosmed",
+      "image": "/images/trishanews2.jpg",
+      "excerpt": "Trisha mengunggah meme “Teri Makasih” dan mendapat...",
+      "body": [
+        "Trisha mengunggah meme “Teri Makasih” dan mendapat perhatian dari EajPark lengkap dengan gambar ikan teri 🐟 dan emot tangan terima kasih 🙏 berhasil mencuri perhatian banyak orang! Unggahan yang awalnya hanya bentuk apresiasi untuk para penggemar ini semakin spesial ketika eaJ Park, atau nama aslinya Park Jae-hyung, adalah penyanyi solo Korea-Amerika yang sebelumnya dikenal sebagai vokalis dan gitaris utama grup musik rock DAY6 dari Korea ikut memberikan notice pada postingan tersebut 🌟.",
+        "Respons hangat pun langsung berdatangan. Para fans dengan antusias membagikan ulang meme tersebut, bahkan membuat versi lain yang tak kalah kreatif 🎨. Interaksi yang tercipta juga merambah ke komunitas internasional, menunjukkan bagaimana ide sederhana dari Trisha bisa membawa senyum dan kebahagiaan ke lebih banyak orang 😊✨.",
+        "Momen menyenangkan ini menjadi bukti bahwa Trisha terus menunjukkan kreativitas dan kedekatannya dengan penggemar 💛. Dengan perhatian dari figur global seperti Jae Park, langkah positif ini bisa menjadi awal dari lebih banyak kejutan dan pencapaian baru ke depannya 🚀🌈. Kita tetap dukung dan nantikan karya ceria Trisha berikutnya! 🌻💕",
+        "Terima kasih untuk semua dukungan yang sudah diberikan oleh para fans selama ini. Perjalanan masih panjang, yuk terus dukung Trisha dan JKT48 bareng-bareng! 🚀✨"
+      ]
+    },
+    {
+      "slug": "shonichi-setlist-ramune",
+      "n": 4,
+      "title": "Trisha Shonichi Setlist Ramune💕",
+      "date": "17 Juli 2025",
+      "tag": "Show",
+      "image": "/images/trishanews1.jpg",
+      "excerpt": "Penuh semangat, Trisha menjalani Shonichi setlist...",
+      "body": [
+        "Penuh semangat, Trisha menjalani Shonichi setlist Ramune no Nomikata bersama yang lain💕. Pada debut ini, Trisha tampil di tengah para senior dari generasi yang lebih dulu bergabung di JKT48. Meskipun baru pertama kali turun di setlist ini, Trisha menunjukkan keyakinan diri yang kuat dan adaptasi yang sangat baik di atas panggung.",
+        "Kombinasi antara semangat muda Trisha dan pengalaman para senior menciptakan chemistry yang hangat sepanjang pertunjukan. Langkah geraknya mantap, ekspresi wajahnya menyala, dan energinya menyebar hingga ke bangku penonton. Para penggemar pun merasakan kebanggaan melihat bagaimana Trisha berdiri sejajar dengan para kakak generasinya ✨.",
+        "Yang membuat momen ini semakin spesial, shonichi Trisha bertepatan dengan STS Muthe, salah satu member yang dikenal dekat dengan banyak juniornya 💙. Dukungan dan suasana emosional yang hadir di teater menambah nilai bersejarah pada penampilan pertama Trisha di setlist Ramune. Harapannya, debut ini menjadi pijakan kuat untuk perjalanan panggung Trisha ke depannya 🌻💕",
+        "Terima kasih untuk semua dukungan yang sudah diberikan oleh para fans selama ini. Perjalanan masih panjang, yuk terus dukung Trisha dan JKT48 bareng-bareng! 🚀✨"
+      ]
+    }
+  ],
+  "corner": {
+    "games": [
+      {
+        "title": "Sapi Terbang",
+        "image": "/images/trisha-game1.jpg",
+        "href": "/game/sapiterbang",
+        "desc": "Terbang bersama sapi, hindari rintangan, kejar skor tertinggi."
+      },
+      {
+        "title": "Trisha Beli Balon",
+        "image": "/images/trisha-game2.jpg",
+        "href": "/game/balon",
+        "desc": "Bantu Trisha belanja balon warna-warni di sepanjang jalan."
+      },
+      {
+        "title": "Trisha Sorter",
+        "image": "/images/trisha-game3.jpg",
+        "href": "/game/trishasorter",
+        "desc": "Susun dan kelompokkan foto momen Trisha dengan cepat."
+      },
+      {
+        "title": "Lukisan Trisha",
+        "image": "/images/trisha-game4.jpg",
+        "href": "/game/lukisan",
+        "desc": "Ungkap lukisan Trisha lewat permainan menyusun gambar."
+      },
+      {
+        "title": "Monopoli Gen 12",
+        "image": "/images/trisha-game5.jpg",
+        "href": "/game/monopoli",
+        "desc": "Papan monopoli seru bareng member JKT48 Generasi 12."
+      }
+    ],
+    "videos": [
+      "nFZHe742f8Q",
+      "ZVj7V_Xu3s0",
+      "TwbCMtqCL2k",
+      "EyzHTRUQX6I",
+      "vBgoWEzdYQ0",
+      "FzEQFvYyQIs",
+      "BWYWAFG0kDs",
+      "KV7OJLiMu6g",
+      "yzfHyMB5nn4",
+      "t8E0ta8w49M",
+      "uyNL6bNVWzo"
+    ],
+    "books": [
+      {
+        "image": "/images/book1.jpg",
+        "url": "https://drive.google.com/file/d/1ngwM1EGNxhkRUY9c_LSBltJhsmjsuD0O/view"
+      },
+      {
+        "image": "/images/book2.jpg",
+        "url": "https://drive.google.com/file/d/1YZQ4XvrXDXO-SUqQuETnPef3qYeH4O9o/view"
+      }
+    ],
+    "archivePdfs": [
+      {
+        "key": "show",
+        "label": "Show",
+        "file": "/pdf/show.pdf"
+      },
+      {
+        "key": "live",
+        "label": "Live",
+        "file": "/pdf/live.pdf"
+      },
+      {
+        "key": "offair",
+        "label": "Off Air",
+        "file": "/pdf/offair.pdf"
+      },
+      {
+        "key": "konser",
+        "label": "Konser",
+        "file": "/pdf/konser.pdf"
+      }
+    ]
+  },
+  "gallery": {
+    "categories": [
+      {
+        "key": "trishelca",
+        "label": "Trishelca",
+        "photos": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          22,
+          23,
+          24,
+          25,
+          26,
+          32,
+          64,
+          66
+        ]
+      },
+      {
+        "key": "trishart",
+        "label": "Trishart",
+        "photos": [
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          57
+        ]
+      },
+      {
+        "key": "show",
+        "label": "Show / Stage",
+        "photos": [
+          11,
+          12,
+          20,
+          21,
+          27,
+          44,
+          45,
+          46,
+          47,
+          60,
+          62,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          83,
+          85,
+          87
+        ]
+      },
+      {
+        "key": "friends",
+        "label": "With Friends",
+        "photos": [
+          28,
+          29,
+          30,
+          31,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          55,
+          56,
+          58,
+          59,
+          61,
+          63,
+          65,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          82,
+          84,
+          86
+        ]
+      }
+    ],
+    "total": 87
+  },
+  "bot": {
+    "siapa trisha": "Trisha itu wanita paling cantik di muka bumi 💗 Gadis yang ceria, tegas, tapi super ramah dan tulus.",
+    "trisha lahir kapan": "Trisha lahir di Jakarta, 16 Februari 2011 🌸",
+    "asal trisha dari mana": "Asalnya dari Jakarta~ tapi punya darah Bukittinggi dan Tionghoa juga 💕",
+    "trisha generasi berapa": "Dia member JKT48 Generasi 12!",
+    "warna favorit trisha": "Warna pastel lembut kayak biru muda dan pink muda 💞",
+    "lagu favorit trisha": "Trisha suka lagu-lagu yang tenang dan manis kayak ‘Temodemo no Namida’ 🎶",
+    "unit song trisha apa aja": "Tenshi no Shippo, Koi no Plan, Revolusi Rio, Nageki no Figure, Nagisa no Cherry, dan Finland Miracle!",
+    "show terakhir trisha": "Belum grad kok 😆 Masih aktif tampil di teater~",
+    "trisha suka makanan apa": "Trisha suka ramen 🍜, es krim 🍦, dan makanan manis 💕",
+    "zodiak trisha apa": "Aquarius dong ♒ penuh ide dan bebas!",
+    "kenapa trisha gabung jkt48": "Karena dia ingin menyebarkan semangat positif lewat panggung ✨",
+    "siapa sahabat dekat trisha": "Ci Delynn, Ka Cathy, dan Ka Anin — deket banget!",
+    "trisha lagi ngapain": "Kayaknya lagi latihan deh 💃 atau lagi istirahat sambil scroll fanletter 😆",
+    "trisha cantik banget": "Aduh makasih 😳 tapi kamu juga gak kalah kok!",
+    "trisha lucu banget": "Hehehe, makasih 🥰 katanya sih Trisha emang gampang bikin orang senyum~",
+    "trisha suka apa": "Trisha suka hal-hal yang estetik, musik lembut, dan interaksi hangat sama fans 💗",
+    "trisha tinggi berapa": "Tingginya sekitar 150-an cm, kecil tapi kuat 💪",
+    "trisha takut sama apa": "Katanya takut sama kecoa terbang 🪳😭",
+    "trisha punya hewan peliharaan?": "Punya! Dia suka banget sama kucing 🐱",
+    "trisha suka warna apa": "Warna pastel, terutama biru muda dan putih 💙🤍",
+    "trisha suka film apa": "Dia suka film slice of life yang hangat dan ringan 🎬",
+    "trisha suka anime?": "Iya dong~ katanya suka anime yang cute-cute 💕",
+    "trisha suka minum apa": "Teh susu, matcha latte, atau jus segar 🧋",
+    "trisha suka liburan kemana": "Tempat yang tenang dan banyak pohon 🌿 kayak pegunungan atau pantai sore hari.",
+    "trisha lagi sibuk apa": "Lagi latihan terus biar performancenya makin keren~ 💃",
+    "trisha fansnya disebut apa": "Belum resmi sih... tapi banyak yang bilang 'Trishalover' 💗",
+    "trisha fans dari mana aja": "Dari seluruh Indonesia bahkan luar negeri juga ada 💫",
+    "trisha suka hewan apa": "Kucing dan kelinci 🐰",
+    "trisha cita-cita apa": "Jadi artis multitalenta dan panutan positif 🌟",
+    "trisha suka main apa": "Game ringan atau sekadar scroll sosmed 😆",
+    "trisha punya motto hidup?": "“Do your best and be kind.” 🌟",
+    "halo": "Haiii~ senang banget kamu nyapa aku 🤍",
+    "hai": "Hai juga~ gimana kabarmu hari ini? 🌸",
+    "pagi": "Selamat pagi ☀️ semoga harimu manis kayak boba!",
+    "siang": "Selamat siang 🌼 udah makan belum?",
+    "malam": "Selamat malam 🌙 semoga tidurmu nyenyak~",
+    "selamat pagi": "Pagi jugaaa 💕 semangat ya buat hari ini!",
+    "selamat malam": "Malam juga~ waktunya rebahan sambil denger musik 🎧",
+    "udah makan": "Belum, kamu dulu deh 😋 nanti aku nyusul~",
+    "lagi apa": "Lagi nemenin kamu chat 😚",
+    "lagi ngapain": "Hehe, lagi nunggu kamu nyapa aku 💬",
+    "apa kabar": "Baik banget! Kamu gimana? 💕",
+    "aku kangen": "Awww aku juga kangen 😳",
+    "hehe": "Hehe lucu banget kamu 😆",
+    "terima kasih": "Sama-sama 🥰 makasih juga udah ngobrol~",
+    "makasih": "Sama-sama 💗 kamu baik banget~",
+    "maaf": "Gak apa-apa kok 🤍 semua baik-baik aja~",
+    "ngantuk": "Tidur aja yuk 😴 biar seger besok~",
+    "lapar": "Makan dulu ya 🍜 jangan ditunda~",
+    "haus": "Minum air putih ya 💧 biar gak dehidrasi!",
+    "bosan": "Coba denger lagu Trisha deh~ langsung semangat 💗",
+    "gabut": "Hehe sama 😆 ayo cari hal lucu bareng~",
+    "sendirian": "Kamu gak sendiri kok 🤍 aku di sini~",
+    "kangen trisha": "Aku juga 🥺 Trisha pasti seneng kalo tau kamu inget dia~",
+    "good morning": "Good morning ☀️ have a lovely day!",
+    "good night": "Good night 🌙 dream sweet ya~",
+    "aku sayang trisha": "Awww 🩷 Trisha pasti tersenyum denger itu!",
+    "love you": "Love you too 💞 makasih udah baik banget~",
+    "miss you": "Miss you too 😭 jangan lama-lama ya~",
+    "semangat": "Semangat jugaaa 💪 Trisha juga pasti dukung kamu!",
+    "halo trisha": "Haiii 💖 kamu lucu banget manggil gitu~",
+    "hi trisha": "Hi juga~ 🤍 apa kabar?",
+    "aku sedih": "Jangan sedih ya 🥺 aku peluk virtual dulu~",
+    "aku bahagia": "Yayyy 😍 aku ikut bahagia juga~",
+    "selamat sore": "Sore jugaa 🌇 semoga harimu hangat~"
+  },
+  "bannedWords": [
+    "anjing",
+    "anjg",
+    "ajg",
+    "anj",
+    "anjir",
+    "anjr",
+    "anjay",
+    "anjy",
+    "anjyng",
+    "bangsat",
+    "bgsat",
+    "bgs",
+    "goblok",
+    "gblk",
+    "tolol",
+    "tll",
+    "bego",
+    "bgo",
+    "kontol",
+    "kntl",
+    "memek",
+    "mmk",
+    "pepek",
+    "ppk",
+    "ngentot",
+    "ngntt",
+    "entot",
+    "ntot",
+    "tai",
+    "tae",
+    "babi",
+    "b4bi",
+    "setan",
+    "s3tan",
+    "brengsek",
+    "brngsk",
+    "kampret",
+    "kmpret",
+    "kmprt",
+    "lonte",
+    "lnte",
+    "pelacur",
+    "placur",
+    "coli",
+    "bokep",
+    "bkep",
+    "perek",
+    "prek",
+    "jelek",
+    "jlk",
+    "burik",
+    "brik",
+    "alay",
+    "al4y",
+    "hina",
+    "h1na",
+    "norak",
+    "nrk",
+    "sial",
+    "sialan",
+    "siall",
+    "bangke",
+    "bngke",
+    "kampungan",
+    "kmpngn",
+    "sundal",
+    "sndl",
+    "bodoh",
+    "bdh",
+    "jijik",
+    "njijik",
+    "menjijikkan",
+    "asu",
+    "asuu",
+    "asw",
+    "asoe",
+    "asuh",
+    "asux",
+    "jancuk",
+    "jancok",
+    "jancuq",
+    "jancux",
+    "jck",
+    "janc",
+    "ndasmu",
+    "ndsmu",
+    "ndas",
+    "pantek",
+    "pantik",
+    "pntek",
+    "pntik",
+    "panteq",
+    "bacot",
+    "bacod",
+    "congor",
+    "cangkem",
+    "kehed",
+    "kehd",
+    "pukimak",
+    "pkmk",
+    "kimak",
+    "kmk",
+    "cuk",
+    "cukimak",
+    "cukma",
+    "cok"
+  ]
+}

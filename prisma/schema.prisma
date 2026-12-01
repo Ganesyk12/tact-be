@@ -1,0 +1,512 @@
+// Skema database fansite TACT.id
+// Postgres schema: "fansite" (semua tabel diisolasi dari schema public)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  schemas  = ["fansite"]
+}
+
+// ---------------------------------------------------------------------------
+// Identitas & konfigurasi situs
+// ---------------------------------------------------------------------------
+
+model SiteSetting {
+  id               Int       @id @default(1)
+  brand            String    @map("brand")
+  domain           String
+  tagline          String
+  memberName       String    @map("member_name")
+  memberShort      String    @map("member_short")
+  generation       String
+  team             String
+  heroVideoUrl     String?   @map("hero_video_url")
+  heroCaption      String?   @map("hero_caption")
+  birthdayAt       DateTime? @map("birthday_at")
+  calendarEmbedUrl String?   @map("calendar_embed_url")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  @@map("site_settings")
+  @@schema("fansite")
+}
+
+model NavItem {
+  id        Int     @id @default(autoincrement())
+  label     String
+  path      String  @unique
+  sortOrder Int     @default(0) @map("sort_order")
+  isActive  Boolean @default(true) @map("is_active")
+
+  @@map("nav_items")
+  @@schema("fansite")
+}
+
+model SocialLink {
+  id        Int     @id @default(autoincrement())
+  label     String
+  url       String
+  iconUrl   String? @map("icon_url")
+  handle    String?
+  sortOrder Int     @default(0) @map("sort_order")
+  isActive  Boolean @default(true) @map("is_active")
+
+  @@map("social_links")
+  @@schema("fansite")
+}
+
+model Hashtag {
+  id           Int     @id @default(autoincrement())
+  tag          String  @unique
+  description  String?
+  searchQuery  String? @map("search_query")
+  showInFooter Boolean @default(false) @map("show_in_footer")
+  sortOrder    Int     @default(0) @map("sort_order")
+  isActive     Boolean @default(true) @map("is_active")
+
+  @@map("hashtags")
+  @@schema("fansite")
+}
+
+// ---------------------------------------------------------------------------
+// Profil
+// ---------------------------------------------------------------------------
+
+model ProfileBio {
+  id        Int    @id @default(autoincrement())
+  body      String
+  sortOrder Int    @default(0) @map("sort_order")
+
+  @@map("profile_bio")
+  @@schema("fansite")
+}
+
+model BiodataItem {
+  id        Int     @id @default(autoincrement())
+  label     String
+  value     String
+  icon      String?
+  sortOrder Int     @default(0) @map("sort_order")
+
+  @@map("biodata_items")
+  @@schema("fansite")
+}
+
+model Funfact {
+  id        Int     @id @default(autoincrement())
+  body      String
+  category  String?
+  sortOrder Int     @default(0) @map("sort_order")
+
+  @@map("funfacts")
+  @@schema("fansite")
+}
+
+model JourneyMilestone {
+  id        Int     @id @default(autoincrement())
+  year      String
+  title     String
+  body      String
+  imageUrl  String? @map("image_url")
+  sortOrder Int     @default(0) @map("sort_order")
+
+  @@map("journey_milestones")
+  @@schema("fansite")
+}
+
+model Event {
+  id          Int       @id @default(autoincrement())
+  kind        String
+  title       String
+  imageUrl    String?   @map("image_url")
+  startsAt    DateTime? @map("starts_at")
+  endsAt      DateTime? @map("ends_at")
+  location    String?
+  isPublished Boolean   @default(true) @map("is_published")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  @@index([startsAt])
+  @@map("events")
+  @@schema("fansite")
+}
+
+// ---------------------------------------------------------------------------
+// Show / setlist / rekap
+// ---------------------------------------------------------------------------
+
+model Setlist {
+  id               Int       @id @default(autoincrement())
+  title            String    @unique
+  imageUrl         String?   @map("image_url")
+  showCount        Int       @default(0) @map("show_count")
+  shonichiDate     DateTime? @map("shonichi_date") @db.Date
+  globalCenterDate DateTime? @map("global_center_date") @db.Date
+  frontLabel       String?   @map("front_label")
+  sortOrder        Int       @default(0) @map("sort_order")
+  isPublished      Boolean   @default(true) @map("is_published")
+
+  details      SetlistDetail[]
+  performances Performance[]
+
+  @@map("setlists")
+  @@schema("fansite")
+}
+
+model SetlistDetail {
+  id        Int    @id @default(autoincrement())
+  setlistId Int    @map("setlist_id")
+  label     String
+  value     String
+  sortOrder Int    @default(0) @map("sort_order")
+
+  setlist Setlist @relation(fields: [setlistId], references: [id], onDelete: Cascade)
+
+  @@index([setlistId, sortOrder])
+  @@map("setlist_details")
+  @@schema("fansite")
+}
+
+model RekapStat {
+  id        Int    @id @default(autoincrement())
+  label     String
+  value     Int
+  sortOrder Int    @default(0) @map("sort_order")
+
+  @@map("rekap_stats")
+  @@schema("fansite")
+}
+
+// ---------------------------------------------------------------------------
+// Timeline
+// ---------------------------------------------------------------------------
+
+model TimelineEvent {
+  id          Int       @id @default(autoincrement())
+  title       String
+  descHtml    String    @map("desc_html")
+  eventDate   DateTime? @map("event_date") @db.Date
+  imageUrl    String?   @map("image_url")
+  accentColor String?   @map("accent_color")
+  sortOrder   Int       @default(0) @map("sort_order")
+
+  @@index([eventDate])
+  @@map("timeline_events")
+  @@schema("fansite")
+}
+
+// ---------------------------------------------------------------------------
+// Berita
+// ---------------------------------------------------------------------------
+
+model NewsTag {
+  id    Int     @id @default(autoincrement())
+  slug  String  @unique
+  label String
+  color String?
+
+  posts NewsPost[]
+
+  @@map("news_tags")
+  @@schema("fansite")
+}
+
+model NewsPost {
+  id            Int      @id @default(autoincrement())
+  slug          String   @unique
+  title         String
+  excerpt       String?
+  coverUrl      String?  @map("cover_url")
+  tagId         Int?     @map("tag_id")
+  publishedAt   DateTime @map("published_at") @db.Date
+  displayNumber Int?     @map("display_number")
+  status        String   @default("published")
+  views         Int      @default(0)
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  tag        NewsTag?        @relation(fields: [tagId], references: [id], onDelete: SetNull)
+  paragraphs NewsParagraph[]
+
+  @@index([publishedAt(sort: Desc)])
+  @@index([status])
+  @@map("news_posts")
+  @@schema("fansite")
+}
+
+model NewsParagraph {
+  id        Int    @id @default(autoincrement())
+  postId    Int    @map("post_id")
+  body      String
+  sortOrder Int    @default(0) @map("sort_order")
+
+  post NewsPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@index([postId, sortOrder])
+  @@map("news_paragraphs")
+  @@schema("fansite")
+}
+
+// ---------------------------------------------------------------------------
+// Corner: game, video, buku, arsip
+// ---------------------------------------------------------------------------
+
+model Game {
+  id          Int     @id @default(autoincrement())
+  slug        String  @unique
+  title       String
+  description String?
+  imageUrl    String? @map("image_url")
+  routePath   String  @map("route_path")
+  isActive    Boolean @default(true) @map("is_active")
+  sortOrder   Int     @default(0) @map("sort_order")
+
+  scores GameScore[]
+
+  @@map("games")
+  @@schema("fansite")
+}
+
+model Video {
+  id          Int       @id @default(autoincrement())
+  youtubeId   String    @unique @map("youtube_id")
+  title       String?
+  publishedAt DateTime? @map("published_at") @db.Date
+  sortOrder   Int       @default(0) @map("sort_order")
+
+  @@map("videos")
+  @@schema("fansite")
+}
+
+model Book {
+  id        Int     @id @default(autoincrement())
+  title     String?
+  coverUrl  String? @map("cover_url")
+  fileUrl   String  @map("file_url")
+  sortOrder Int     @default(0) @map("sort_order")
+
+  @@map("books")
+  @@schema("fansite")
+}
+
+model ArchiveFile {
+  id         Int    @id @default(autoincrement())
+  key        String @unique
+  label      String
+  fileUrl    String @map("file_url")
+  sortOrder  Int    @default(0) @map("sort_order")
+  categoryId Int?   @map("category_id")
+
+  category RekapCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  @@index([categoryId])
+  @@map("archive_files")
+  @@schema("fansite")
+}
+
+// ---------------------------------------------------------------------------
+// Galeri
+// ---------------------------------------------------------------------------
+
+model GalleryCategory {
+  id        Int    @id @default(autoincrement())
+  key       String @unique
+  label     String
+  sortOrder Int    @default(0) @map("sort_order")
+
+  photos GalleryPhoto[]
+
+  @@map("gallery_categories")
+  @@schema("fansite")
+}
+
+model GalleryPhoto {
+  id         Int       @id @default(autoincrement())
+  categoryId Int?      @map("category_id")
+  fileUrl    String    @map("file_url")
+  caption    String?
+  takenAt    DateTime? @map("taken_at") @db.Date
+  sortOrder  Int       @default(0) @map("sort_order")
+  isVisible  Boolean   @default(true) @map("is_visible")
+
+  category GalleryCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  @@index([categoryId, sortOrder])
+  @@map("gallery_photos")
+  @@schema("fansite")
+}
+
+// ---------------------------------------------------------------------------
+// TrishaBot
+// ---------------------------------------------------------------------------
+
+model BotAnswer {
+  id       Int      @id @default(autoincrement())
+  question String   @unique
+  answer   String
+  keywords String[] @default([])
+  priority Int      @default(0)
+
+  @@map("bot_answers")
+  @@schema("fansite")
+}
+
+// ---------------------------------------------------------------------------
+// Data dinamis
+// ---------------------------------------------------------------------------
+
+model WallMessage {
+  id         Int       @id @default(autoincrement())
+  name       String
+  message    String
+  status     String    @default("pending") // pending | approved | rejected
+  ipHash     String?   @map("ip_hash")
+  userAgent  String?   @map("user_agent")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  approvedAt DateTime? @map("approved_at")
+
+  @@index([status, createdAt(sort: Desc)])
+  @@map("wall_messages")
+  @@schema("fansite")
+}
+
+model BannedWord {
+  id       Int     @id @default(autoincrement())
+  word     String  @unique
+  isActive Boolean @default(true) @map("is_active")
+
+  @@map("banned_words")
+  @@schema("fansite")
+}
+
+model GameScore {
+  id         Int      @id @default(autoincrement())
+  gameId     Int      @map("game_id")
+  playerName String   @map("player_name")
+  score      Int
+  playedAt   DateTime @default(now()) @map("played_at")
+
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@index([gameId, score(sort: Desc)])
+  @@map("game_scores")
+  @@schema("fansite")
+}
+
+// ---------------------------------------------------------------------------
+// Admin (opsional, untuk panel CMS)
+// ---------------------------------------------------------------------------
+
+model Admin {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  role         String   @default("editor") // admin | editor
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@map("admins")
+  @@schema("fansite")
+}
+
+// ---------------------------------------------------------------------------
+// Rekap penampilan (Show / Live / Off Air / On Air / Konser)
+// Sumber data: public/pdf/*.pdf, diekstrak ke prisma/data/rekap.json.
+// ---------------------------------------------------------------------------
+
+model RekapCategory {
+  id          Int     @id @default(autoincrement())
+  key         String  @unique // show | live | offair | konser
+  label       String
+  description String?
+  sourcePdf   String? @map("source_pdf")
+  sortOrder   Int     @default(0) @map("sort_order")
+  isPublished Boolean @default(true) @map("is_published")
+
+  performances Performance[]
+  archiveFiles ArchiveFile[]
+
+  @@map("rekap_categories")
+  @@schema("fansite")
+}
+
+model Performance {
+  id           Int       @id @default(autoincrement())
+  categoryId   Int       @map("category_id")
+  section      String? // backdancer | theater | special | idn-live | event-ofc | offair | onair | concert
+  name         String? // nama acara / event / konser
+  stageType    String?   @map("stage_type") // Shonichi, Backdancers, Senshuuraku, Center, Debut, On Air, dst
+  performedAt  DateTime? @map("performed_at") @db.Date
+  endDate      DateTime? @map("end_date") @db.Date
+  location     String?
+  channel      String? // IDN Live, Gen FM, dst
+  note         String?
+  setlistId    Int?      @map("setlist_id")
+  setlistLabel String?   @map("setlist_label") // teks setlist asli dari PDF (fallback)
+  sortOrder    Int       @default(0) @map("sort_order")
+  isPublished  Boolean   @default(true) @map("is_published")
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  category RekapCategory       @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  setlist  Setlist?            @relation(fields: [setlistId], references: [id], onDelete: SetNull)
+  songs    PerformanceSong[]
+  members  PerformanceMember[]
+
+  @@index([categoryId, section, performedAt])
+  @@index([setlistId])
+  @@map("performances")
+  @@schema("fansite")
+}
+
+model Song {
+  id        Int     @id @default(autoincrement())
+  title     String  @unique
+  titleId   String? @map("title_id") // terjemahan Indonesia (opsional)
+  sortOrder Int     @default(0) @map("sort_order")
+
+  performances PerformanceSong[]
+
+  @@map("songs")
+  @@schema("fansite")
+}
+
+model PerformanceSong {
+  id            Int    @id @default(autoincrement())
+  performanceId Int    @map("performance_id")
+  songId        Int    @map("song_id")
+  role          String @default("main") // main | unit | bonus | encore
+  sortOrder     Int    @default(0) @map("sort_order")
+
+  performance Performance @relation(fields: [performanceId], references: [id], onDelete: Cascade)
+  song        Song        @relation(fields: [songId], references: [id], onDelete: Cascade)
+
+  @@unique([performanceId, sortOrder])
+  @@index([songId])
+  @@map("performance_songs")
+  @@schema("fansite")
+}
+
+model Member {
+  id       Int     @id @default(autoincrement())
+  name     String  @unique
+  fullName String? @map("full_name")
+  isActive Boolean @default(true) @map("is_active")
+
+  performances PerformanceMember[]
+
+  @@map("members")
+  @@schema("fansite")
+}
+
+model PerformanceMember {
+  id            Int @id @default(autoincrement())
+  performanceId Int @map("performance_id")
+  memberId      Int @map("member_id")
+
+  performance Performance @relation(fields: [performanceId], references: [id], onDelete: Cascade)
+  member      Member      @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@unique([performanceId, memberId])
+  @@map("performance_members")
+  @@schema("fansite")
+}
