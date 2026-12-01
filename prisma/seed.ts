@@ -10,7 +10,7 @@ import 'dotenv/config'
 import { PrismaPg } from '@prisma/adapter-pg'
 import { PrismaClient } from '@prisma/client'
 import { hashPassword } from '../src/lib/password.ts'
-import { parseEventLine, parseIdDate } from './lib/parse.ts'
+import { parseEventLine, parseIdDate, slugify } from './lib/parse.ts'
 
 type Content = {
   site: Record<string, any>
@@ -122,6 +122,8 @@ async function resetContent() {
     prisma.performance.deleteMany(),
     prisma.song.deleteMany(),
     prisma.member.deleteMany(),
+    // Event dulu (FK ke rekap_categories), baru kategori-nya.
+    prisma.event.deleteMany(),
     prisma.rekapCategory.deleteMany(),
     prisma.newsParagraph.deleteMany(),
     prisma.newsPost.deleteMany(),
@@ -130,7 +132,6 @@ async function resetContent() {
     prisma.setlist.deleteMany(),
     prisma.rekapStat.deleteMany(),
     prisma.timelineEvent.deleteMany(),
-    prisma.event.deleteMany(),
     prisma.funfact.deleteMany(),
     prisma.biodataItem.deleteMany(),
     prisma.profileBio.deleteMany(),
@@ -225,11 +226,43 @@ async function main() {
     })),
   })
 
+  // ---- Master kategori event ----
+  // Pakai tabel yang sama dengan kategori rekap (rekap_categories) dengan
+  // penanda scope = "event", supaya tidak ada tabel master terpisah.
+  const eventCategoryLabels = [...new Set(content.profile.heroSlides.map((s) => s.label))]
+  const EVENT_CATEGORY_DESCRIPTIONS: Record<string, string> = {
+    'Video Call': 'Video call / video message untuk fans.',
+    'Meet & Greet': 'Pertemuan fans (MNG) bersama Trisha.',
+    '2-Shot': 'Sesi foto berdua dengan Trisha.',
+  }
+
+  const eventCategoryIds = new Map<string, number>()
+  for (const [i, label] of eventCategoryLabels.entries()) {
+    const key = slugify(label)
+    const created = await prisma.rekapCategory.upsert({
+      where: { key },
+      update: {
+        label,
+        description: EVENT_CATEGORY_DESCRIPTIONS[label] ?? null,
+        scope: 'event',
+        sortOrder: 100 + i,
+      },
+      create: {
+        key,
+        label,
+        description: EVENT_CATEGORY_DESCRIPTIONS[label] ?? null,
+        scope: 'event',
+        sortOrder: 100 + i,
+      },
+    })
+    eventCategoryIds.set(label, created.id)
+  }
+
   const events = content.profile.heroSlides.flatMap((slide) =>
     slide.lines.map((line) => {
       const { startsAt, endsAt } = parseEventLine(line)
       return {
-        kind: slide.label,
+        categoryId: eventCategoryIds.get(slide.label)!,
         title: slide.title,
         imageUrl: slide.image,
         startsAt: startsAt ? new Date(startsAt) : null,
@@ -359,6 +392,103 @@ async function main() {
       }
     }),
   })
+
+  // ---- Relasi timeline -> performance ----
+  // Momen timeline biasanya berpadanan dengan satu baris rekap pada tanggal
+  // yang sama. Pencocokan:
+  //   1. tanggal cocok dengan tepat satu performance  -> langsung ditautkan
+  //   2. tanggal cocok beberapa performance            -> pilih yang judulnya
+  //      paling mirip (mis. "Center Aitakatta" -> setlist "Aitakatta")
+  // Kalau tetap ambigu, tidak ditautkan (bisa dirangkai manual dari admin).
+  const TIMELINE_STOPWORDS = new Set([
+    'shonichi',
+    'center',
+    'first',
+    'second',
+    'third',
+    'event',
+    'mng',
+    'mv',
+    'birthday',
+    'trisha',
+    'announcement',
+    'anniv',
+    'debut',
+    'festival',
+    'gen',
+  ])
+
+  const tokenize = (value: string): string[] =>
+    value
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((t) => t.length >= 4 && !TIMELINE_STOPWORDS.has(t))
+
+  const perfIdsByDate = new Map<string, number[]>()
+  for (const perf of await prisma.performance.findMany({ select: { id: true, performedAt: true } })) {
+    if (!perf.performedAt) continue
+    const key = perf.performedAt.toISOString().slice(0, 10)
+    perfIdsByDate.set(key, [...(perfIdsByDate.get(key) ?? []), perf.id])
+  }
+
+  let linkedTimeline = 0
+  for (const tl of await prisma.timelineEvent.findMany({ where: { performanceId: null } })) {
+    if (!tl.eventDate) continue
+    const day = tl.eventDate.toISOString().slice(0, 10)
+    const candidateIds = perfIdsByDate.get(day) ?? []
+    if (!candidateIds.length) continue
+
+    let targetId: number | null = null
+
+    if (candidateIds.length === 1) {
+      targetId = candidateIds[0] ?? null
+    } else {
+      const candidates = await prisma.performance.findMany({
+        where: { id: { in: candidateIds } },
+        select: { id: true, name: true, stageType: true, setlistLabel: true },
+      })
+      const titleTokens = tokenize(tl.title)
+      let best: { id: number; score: number } | null = null
+      let tied = false
+      for (const cand of candidates) {
+        const labels = tokenize([cand.name, cand.stageType, cand.setlistLabel].filter(Boolean).join(' '))
+        const score = titleTokens.filter((tok) => labels.includes(tok)).length
+        if (!best || score > best.score) {
+          best = { id: cand.id, score }
+          tied = false
+        } else if (score === best.score) {
+          tied = true
+        }
+      }
+      if (best && best.score > 0 && !tied) targetId = best.id
+    }
+
+    if (!targetId) continue
+    await prisma.timelineEvent.update({
+      where: { id: tl.id },
+      data: { performanceId: targetId },
+    })
+    linkedTimeline++
+  }
+
+  // ---- Relasi event -> performance ----
+  // Event hero (MNG / 2-shot / video call) dicocokkan ke performance dengan
+  // tanggal & nama yang sama persis. Sisa event dibiarkan null dan bisa
+  // ditautkan manual dari dashboard admin.
+  let linkedEvent = 0
+  for (const ev of await prisma.event.findMany({ where: { performanceId: null } })) {
+    if (!ev.startsAt) continue
+    const day = ev.startsAt.toISOString().slice(0, 10)
+    const candidates = await prisma.performance.findMany({
+      where: { performedAt: { gte: new Date(`${day}T00:00:00Z`), lt: new Date(`${day}T23:59:59Z`) } },
+      select: { id: true, name: true },
+    })
+    const exact = candidates.find((p) => p.name && ev.title.includes(p.name))
+    const target = exact ?? (candidates.length === 1 ? candidates[0] : null)
+    if (!target) continue
+    await prisma.event.update({ where: { id: ev.id }, data: { performanceId: target.id } })
+    linkedEvent++
+  }
 
   // Tag berita unik dari artikel
   const tagLabels = [...new Set(content.news.map((a) => a.tag))]

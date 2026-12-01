@@ -32,6 +32,7 @@ const performanceInclude = {
   members: {
     include: { member: { select: { id: true, name: true } } },
   },
+  _count: { select: { events: true, timelineEvents: true } },
 } satisfies Prisma.PerformanceInclude
 
 type PerformanceRow = Prisma.PerformanceGetPayload<{ include: typeof performanceInclude }>
@@ -52,12 +53,14 @@ function serialize(p: PerformanceRow) {
     setlistLabel: p.setlistLabel,
     songs: p.songs.map((s) => ({ id: s.song.id, title: s.song.title, role: s.role })),
     members: p.members.map((m) => ({ id: m.member.id, name: m.member.name })),
+    // Berapa event & timeline yang tertaut ke performance ini
+    linked: { events: p._count.events, timeline: p._count.timelineEvents },
   }
 }
 
 function serializeCategory(c: {
   id: number
-  key: string
+  key: string | null
   label: string
   description: string | null
   sourcePdf: string | null
@@ -65,7 +68,9 @@ function serializeCategory(c: {
 }) {
   return {
     id: c.id,
-    key: c.key,
+    // Kategori rekap selalu punya key (kategori event tidak, tapi tidak
+    // pernah ikut ke endpoint ini).
+    key: c.key ?? '',
     label: c.label,
     description: c.description,
     sourcePdf: c.sourcePdf,
@@ -82,7 +87,9 @@ rekapRouter.get(
   '/rekap',
   asyncHandler(async (_req, res) => {
     const categories = await prisma.rekapCategory.findMany({
-      where: { isPublished: true },
+      // Hanya kategori rekap (scope "rekap"); kategori event (scope "event")
+      // tidak boleh muncul di halaman rekap publik.
+      where: { isPublished: true, scope: 'rekap' },
       orderBy: { sortOrder: 'asc' },
       include: {
         archiveFiles: { orderBy: { sortOrder: 'asc' } },
@@ -94,7 +101,7 @@ rekapRouter.get(
       categories: categories.map((c) => ({
         ...serializeCategory(c),
         total: c._count.performances,
-        sections: SECTION_META[c.key] ?? [],
+        sections: SECTION_META[c.key ?? ''] ?? [],
       })),
     })
   }),
@@ -205,12 +212,12 @@ rekapRouter.get(
       include: { archiveFiles: { orderBy: { sortOrder: 'asc' } } },
     })
 
-    if (!category || !category.isPublished) {
+    if (!category || !category.isPublished || category.scope !== 'rekap') {
       res.status(404).json({ error: { message: `Rekap "${key}" tidak ditemukan` } })
       return
     }
 
-    const meta = SECTION_META[category.key] ?? []
+    const meta = SECTION_META[category.key ?? ''] ?? []
     const grouped = await prisma.performance.groupBy({
       by: ['section'],
       where: { categoryId: category.id, isPublished: true },

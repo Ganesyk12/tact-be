@@ -49,11 +49,102 @@ src/
     ├── wall.ts            # dinding pesan
     ├── games.ts           # leaderboard
     ├── auth.ts            # POST /admin/login + GET /admin/me
+    ├── adminPerformance.ts # CRUD rekap pertunjukan
+    ├── adminEvent.ts       # CRUD agenda event
+    ├── adminEventCategory.ts # CRUD master kategori event
     └── admin.ts           # moderasi & banned words
 prisma7.config.ts          # config Prisma 7 (datasource, seed)
 Dockerfile                 # image multistage (Bun + Alpine)
 docker-compose.yml         # deployment: service `api`
 ```
+
+## Zona waktu
+
+| Lapisan                | Nilai                                                |
+| ---------------------- | ---------------------------------------------------- |
+| Session timezone Postgres | `Asia/Jakarta` (GMT+7)                           |
+| Isi kolom `timestamp`  | **UTC** (konvensi Prisma — `timestamp without time zone`) |
+| Isi kolom `date`       | tanggal murni (tanpa jam, tanpa timezone)             |
+
+Detail:
+
+- Prisma selalu menulis **UTC** ke kolom `timestamp without time zone`
+  (termasuk `@default(now())`), jadi angka mentahnya di tabel adalah UTC —
+  terlepas dari session timezone Postgres.
+- Konversi WIB → UTC terjadi di seed: `parseEventLine()` membuat ISO ber-offset
+  `+07:00` (contoh "17 April 2026 • 16.30 WIB" → `09:30Z`), lalu Prisma
+  menyimpannya sebagai `2026-04-17 09:30:00`.
+- Kolom `date` (`performed_at`, `event_date`, `published_at`, `end_date`, …)
+  adalah tanggal editorial murni dan tidak pernah digeser.
+- Frontend memformat dua jenis berbeda:
+  - kolom `date` → `formatDateOnly()` (pakai `getUTC*`, hari tidak bergeser)
+  - kolom `timestamp` → `formatDateTimeWIB()` (dibaca sebagai WIB, sama dengan
+    yang dilihat fans)
+- Form admin Event memakai `datetime-local` **waktu WIB**; saat disimpan
+  `wibInputToIso()` mengonversi ke UTC (`+07:00`).
+
+> Kalau mau melihat nilai dalam bentuk WIB langsung di psql:
+> `select starts_at + interval '7 hours' from fansite.events;`
+
+## Relasi data
+
+`Event` dan `TimelineEvent` awalnya berdiri sendiri (model tunggal tanpa relasi),
+padahal isinya berpadanan dengan baris rekap `Performance`. Sekarang semuanya
+terhubung:
+
+```
+RekapCategory (master kategori bersama)
+  ├── performances Performance[]   scope = "rekap" → Show | Live | Off Air | Konser
+  └── events       Event[]         scope = "event" → Video Call | Meet & Greet | 2-Shot
+
+Performance (rekap pertunjukan)
+  ├── setlist (Setlist)          + PerformanceSong (Song)
+  ├── members (Member)           + PerformanceMember
+  ├── category (RekapCategory)
+  └── timelineEvents (TimelineEvent) ← momen utama perjalanan Trisha
+
+Event
+  ├── category    (RekapCategory)  ← wajib, scope "event"
+  └── performance (Performance)     ← opsional, menunjuk baris rekap yang sama
+```
+
+- **Satu tabel master untuk dua keperluan.** Tabel `event_categories` dihapus;
+  `Event.categoryId` sekarang menunjuk `RekapCategory`.
+- Penanda `RekapCategory.scope`:
+  - `rekap` → kategori rekap pertunjukan (dipakai di URL `/api/rekap/:key`)
+  - `event` → kategori agenda event (Video Call, MNG, 2-Shot, …)
+  Endpoint publik `/api/rekap` & `/api/rekap/:key` hanya memakai `scope = "rekap"`,
+  jadi kategori event tidak pernah bocor ke halaman rekap.
+- `RekapCategory.key` jadi **nullable**: kategori rekap tetap punya key (dipakai
+  di URL), kategori event boleh tanpa key. Key tetap auto-generated dari label
+  saat kategori event dibuat lewat dashboard.
+- `Event.categoryId` **wajib** (`onDelete: Restrict`): kategori yang masih dipakai
+  event tidak bisa dihapus (balasan `409`).
+- `Event.performanceId` & `TimelineEvent.performanceId` (nullable, `onDelete: SetNull`)
+- `bun run db:seed` otomatis menautkan timeline → performance:
+  1. tanggal cocok dengan **tepat satu** performance → langsung ditautkan;
+  2. tanggal cocok **beberapa** performance → dipilih yang judulnya paling mirip
+     (mis. "Center Aitakatta" → setlist `Aitakatta`);
+  3. masih ambigu → tidak ditautkan, bisa dirangkai manual dari dashboard admin.
+- Master kategori event ikut di-seed dari label hero slides
+  (`Video Call`, `Meet & Greet`, `2-Shot`) ke tabel `rekap_categories` dengan
+  `scope = "event"`.
+
+Endpoint publik `/api/timeline`, `/api/events`, `/api/profile`, dan
+`/api/rekap/:key` sudah ikut menyertakan data relasinya.
+
+## Dashboard admin: Performance & Event
+
+| Menu         | Route                      | API                                |
+| ------------ | -------------------------- | ---------------------------------- |
+| Performance  | `/admin-dash/performance`  | `/api/admin/performance` (+ `/meta`) |
+| Event        | `/admin-dash/event`        | `/api/admin/event` (+ `/meta`)       |
+| Kategori Event | di dalam halaman Event  | `/api/admin/event-category`         |
+
+Performance: filter kategori & section, pencarian, paginasi, CRUD (lagu &
+member dipilih dari daftar, setlist dari referensi). Event: CRUD inline dengan
+pemilih untuk menautkan ke satu baris performance + panel master kategori
+event (tambah / ubah / hapus kategori).
 
 ## Deployment (Docker)
 
@@ -249,6 +340,25 @@ Base URL: `/api`
 | DELETE | `/admin/news/:id` | 🔒 hapus berita |
 | GET | `/admin/news/tags` | 🔒 daftar tag |
 | POST | `/admin/news/tags` | 🔒 buat tag `{ label }` |
+| GET | `/admin/performance?page=&limit=&category=&section=&q=` | 🔒 daftar performance |
+| GET | `/admin/performance/meta` | 🔒 kategori, setlist, lagu, member, section |
+| GET | `/admin/performance/:id` | 🔒 detail performance |
+| POST | `/admin/performance` | 🔒 buat performance (+ lagu, member) |
+| PATCH | `/admin/performance/:id` | 🔒 ubah performance |
+| DELETE | `/admin/performance/:id` | 🔒 hapus performance |
+| GET | `/admin/event?page=&limit=&kind=&q=` | 🔒 daftar event |
+| GET | `/admin/event/meta` | 🔒 jenis event + daftar performance |
+| GET | `/admin/event/:id` | 🔒 detail event |
+| POST | `/admin/event` | 🔒 buat event |
+| PATCH | `/admin/event/:id` | 🔒 ubah event |
+| DELETE | `/admin/event/:id` | 🔒 hapus event |
+| GET | `/admin/event-category` | 🔒 master kategori event (+ jumlah event) |
+| POST | `/admin/event-category` | 🔒 buat kategori `{ label, key?, description? }` |
+| PATCH | `/admin/event-category/:id` | 🔒 ubah kategori |
+| DELETE | `/admin/event-category/:id` | 🔒 hapus kategori (ditolak kalau masih dipakai) |
+
+> Master kategori event memakai tabel `rekap_categories` dengan `scope = "event"`
+> (bukan tabel terpisah). Endpoint di atas otomatis meng-filter scope tersebut.
 
 🔒 = butuh header `Authorization: Bearer <tokenSesi>`, token dari
 `POST /api/admin/login` (email + password).

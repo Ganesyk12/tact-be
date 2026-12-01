@@ -3,7 +3,10 @@ import { ApiError, asyncHandler, paginated, parsePagination, requireString } fro
 import { clearBannedWordsCache } from '../lib/moderation.ts'
 import { requireAdmin } from '../middleware/auth.ts'
 import { prisma } from '../prisma.ts'
+import { adminEventRouter } from './adminEvent.ts'
+import { adminEventCategoryRouter } from './adminEventCategory.ts'
 import { adminNewsRouter } from './adminNews.ts'
+import { adminPerformanceRouter } from './adminPerformance.ts'
 
 export const adminRouter = Router()
 
@@ -11,6 +14,13 @@ adminRouter.use(requireAdmin)
 
 // Kelola berita (CRUD)
 adminRouter.use('/news', adminNewsRouter)
+
+// Kelola rekap pertunjukan (CRUD)
+adminRouter.use('/performance', adminPerformanceRouter)
+
+// Master kategori event + agenda event (CRUD)
+adminRouter.use('/event-category', adminEventCategoryRouter)
+adminRouter.use('/event', adminEventRouter)
 
 const WALL_STATUSES = ['pending', 'approved', 'rejected'] as const
 type WallStatus = (typeof WALL_STATUSES)[number]

@@ -116,9 +116,12 @@ model JourneyMilestone {
   @@schema("fansite")
 }
 
+// ---------------------------------------------------------------------------
+// Event (agenda)
+// ---------------------------------------------------------------------------
+
 model Event {
   id          Int       @id @default(autoincrement())
-  kind        String
   title       String
   imageUrl    String?   @map("image_url")
   startsAt    DateTime? @map("starts_at")
@@ -127,7 +130,19 @@ model Event {
   isPublished Boolean   @default(true) @map("is_published")
   createdAt   DateTime  @default(now()) @map("created_at")
 
+  // Setiap event harus punya satu kategori (master data RekapCategory).
+  categoryId Int @map("category_id")
+
+  // Event bisa menunjuk satu baris rekap (performance) yang sama,
+  // supaya data event & rekap stay sinkron.
+  performanceId Int? @map("performance_id")
+
+  category    RekapCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  performance Performance?   @relation(fields: [performanceId], references: [id], onDelete: SetNull)
+
   @@index([startsAt])
+  @@index([categoryId])
+  @@index([performanceId])
   @@map("events")
   @@schema("fansite")
 }
@@ -191,7 +206,14 @@ model TimelineEvent {
   accentColor String?   @map("accent_color")
   sortOrder   Int       @default(0) @map("sort_order")
 
+  // Momen timeline biasanya berpadanan dengan satu baris rekap,
+  // jadi bisa diklik untuk melihat detail pertunjukan (lagu, member, setlist).
+  performanceId Int? @map("performance_id")
+
+  performance Performance? @relation(fields: [performanceId], references: [id], onDelete: SetNull)
+
   @@index([eventDate])
+  @@index([performanceId])
   @@map("timeline_events")
   @@schema("fansite")
 }
@@ -416,15 +438,20 @@ model Admin {
 
 model RekapCategory {
   id          Int     @id @default(autoincrement())
-  key         String  @unique // show | live | offair | konser
+  // Key nullable: kategori rekap punya key (dipakai di URL /api/rekap/:key),
+  // kategori event tidak butuh key.
+  key         String? @unique // show | live | offair | konser
   label       String
   description String?
   sourcePdf   String? @map("source_pdf")
   sortOrder   Int     @default(0) @map("sort_order")
   isPublished Boolean @default(true) @map("is_published")
+  // "rekap" = kategori rekap pertunjukan, "event" = kategori agenda event.
+  scope       String  @default("rekap")
 
   performances Performance[]
   archiveFiles ArchiveFile[]
+  events       Event[]
 
   @@map("rekap_categories")
   @@schema("fansite")
@@ -451,6 +478,8 @@ model Performance {
   setlist  Setlist?            @relation(fields: [setlistId], references: [id], onDelete: SetNull)
   songs    PerformanceSong[]
   members  PerformanceMember[]
+  events         Event[]
+  timelineEvents TimelineEvent[]
 
   @@index([categoryId, section, performedAt])
   @@index([setlistId])

@@ -22,6 +22,19 @@ profileRouter.get(
       prisma.event.findMany({
         where: { isPublished: true },
         orderBy: [{ startsAt: { sort: 'asc', nulls: 'last' } }, { id: 'asc' }],
+        include: {
+          category: { select: { id: true, key: true, label: true } },
+          performance: {
+            select: {
+              id: true,
+              name: true,
+              stageType: true,
+              performedAt: true,
+              category: { select: { key: true, label: true } },
+              setlist: { select: { id: true, title: true } },
+            },
+          },
+        },
       }),
     ])
 
@@ -60,6 +73,19 @@ profileRouter.get(
         ...(upcoming ? { startsAt: { gte: new Date() } } : {}),
       },
       orderBy: [{ startsAt: { sort: 'asc', nulls: 'last' } }, { id: 'asc' }],
+      include: {
+        category: { select: { id: true, key: true, label: true } },
+        performance: {
+          select: {
+            id: true,
+            name: true,
+            stageType: true,
+            performedAt: true,
+            category: { select: { key: true, label: true } },
+            setlist: { select: { id: true, title: true } },
+          },
+        },
+      },
     })
     res.json({ items: events })
   }),
