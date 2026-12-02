@@ -16,12 +16,26 @@ export const PERFORMANCE_SECTIONS = [
   'concert',
 ] as const
 
+/** Jenis teater untuk penampilan show (category "show"). */
+export const PERFORMANCE_THEATER_TYPES = ['theater', 'theater-fx', 'theater-temp'] as const
+
 export const PERFORMANCE_SONG_ROLES = ['main', 'unit', 'bonus', 'encore'] as const
 
 function assertSection(value: unknown): string | null {
   if (value === undefined || value === null || value === '') return null
   if (typeof value !== 'string' || !PERFORMANCE_SECTIONS.includes(value as (typeof PERFORMANCE_SECTIONS)[number])) {
     throw new ApiError(400, `section harus salah satu dari: ${PERFORMANCE_SECTIONS.join(', ')}`)
+  }
+  return value
+}
+
+function assertTheaterType(value: unknown): string | null {
+  if (value === undefined || value === null || value === '') return null
+  if (
+    typeof value !== 'string' ||
+    !PERFORMANCE_THEATER_TYPES.includes(value as (typeof PERFORMANCE_THEATER_TYPES)[number])
+  ) {
+    throw new ApiError(400, `theaterType harus salah satu dari: ${PERFORMANCE_THEATER_TYPES.join(', ')}`)
   }
   return value
 }
@@ -69,33 +83,99 @@ const detailInclude = {
   _count: { select: { events: true, timelineEvents: true } },
 }
 
-type SongInput = { songId: number; role: string }
-type MemberInput = { memberId: number }
+type SongInput = { songId?: number; title?: string; role: string }
+type MemberInput = { memberId?: number; name?: string }
 
 function parseSongs(value: unknown): SongInput[] {
   if (!Array.isArray(value)) return []
-  const seen = new Set<number>()
+  const seenIds = new Set<number>()
+  const seenTitles = new Set<string>()
   const out: SongInput[] = []
   for (const raw of value) {
-    const item = (raw ?? {}) as { songId?: unknown; role?: unknown }
+    const item = (raw ?? {}) as { songId?: unknown; title?: unknown; role?: unknown }
+    const role = assertRole(item.role)
     const songId = toId(item.songId, 'songId')
-    if (!songId || seen.has(songId)) continue
-    seen.add(songId)
-    out.push({ songId, role: assertRole(item.role) })
+    if (songId) {
+      if (seenIds.has(songId)) continue
+      seenIds.add(songId)
+      out.push({ songId, role })
+      continue
+    }
+
+    const title = optionalString(item.title, 200)
+    if (!title) continue
+    const key = title.toLowerCase()
+    if (seenTitles.has(key)) continue
+    seenTitles.add(key)
+    out.push({ title, role })
   }
   return out
 }
 
 function parseMembers(value: unknown): MemberInput[] {
   if (!Array.isArray(value)) return []
-  const seen = new Set<number>()
+  const seenIds = new Set<number>()
+  const seenNames = new Set<string>()
   const out: MemberInput[] = []
   for (const raw of value) {
-    const item = (raw ?? {}) as { memberId?: unknown }
+    const item = (raw ?? {}) as { memberId?: unknown; name?: unknown }
     const memberId = toId(item.memberId, 'memberId')
-    if (!memberId || seen.has(memberId)) continue
-    seen.add(memberId)
-    out.push({ memberId })
+    if (memberId) {
+      if (seenIds.has(memberId)) continue
+      seenIds.add(memberId)
+      out.push({ memberId })
+      continue
+    }
+
+    const name = optionalString(item.name, 120)
+    if (!name) continue
+    const key = name.toLowerCase()
+    if (seenNames.has(key)) continue
+    seenNames.add(key)
+    out.push({ name })
+  }
+  return out
+}
+
+type ResolvedSong = { songId: number; role: string }
+type ResolvedMember = { memberId: number }
+
+/** Cari lagu berdasarkan judul (case-insensitive); buat baru kalau belum ada. */
+async function resolveSongs(songs: SongInput[]): Promise<ResolvedSong[]> {
+  const out: ResolvedSong[] = []
+  for (const song of songs) {
+    if (song.songId) {
+      out.push({ songId: song.songId, role: song.role })
+      continue
+    }
+    if (!song.title) continue
+
+    const existing = await prisma.song.findFirst({
+      where: { title: { equals: song.title, mode: 'insensitive' } },
+      select: { id: true },
+    })
+    const row = existing ?? (await prisma.song.create({ data: { title: song.title } }))
+    out.push({ songId: row.id, role: song.role })
+  }
+  return out
+}
+
+/** Cari member berdasarkan nama; buat baru kalau belum ada. */
+async function resolveMembers(members: MemberInput[]): Promise<ResolvedMember[]> {
+  const out: ResolvedMember[] = []
+  for (const member of members) {
+    if (member.memberId) {
+      out.push({ memberId: member.memberId })
+      continue
+    }
+    if (!member.name) continue
+
+    const existing = await prisma.member.findFirst({
+      where: { name: { equals: member.name, mode: 'insensitive' } },
+      select: { id: true },
+    })
+    const row = existing ?? (await prisma.member.create({ data: { name: member.name } }))
+    out.push({ memberId: row.id })
   }
   return out
 }
@@ -182,13 +262,29 @@ adminPerformanceRouter.post(
     const categoryId = toId(body.categoryId, 'categoryId')
     if (!categoryId) throw new ApiError(400, 'categoryId wajib diisi')
 
-    const songs = parseSongs(body.songs)
-    const members = parseMembers(body.members)
+    const songs = await resolveSongs(parseSongs(body.songs))
+    const members = await resolveMembers(parseMembers(body.members))
+    const section = assertSection(body.section)
+
+    // sort_order tidak diisi manual dari form: otomatis lanjut dari urutan terakhir
+    // pada kategori + section yang sama.
+    let sortOrder: number | null = Number.isInteger(Number(body.sortOrder))
+      ? Number(body.sortOrder)
+      : null
+    if (sortOrder === null) {
+      const last = await prisma.performance.findFirst({
+        where: { categoryId, section },
+        orderBy: { sortOrder: 'desc' },
+        select: { sortOrder: true },
+      })
+      sortOrder = (last?.sortOrder ?? 0) + 1
+    }
 
     const created = await prisma.performance.create({
       data: {
         categoryId,
-        section: assertSection(body.section),
+        section,
+        theaterType: assertTheaterType(body.theaterType),
         name: optionalString(body.name, 200),
         stageType: optionalString(body.stageType, 120),
         performedAt: toDate(body.performedAt),
@@ -198,7 +294,7 @@ adminPerformanceRouter.post(
         note: optionalString(body.note, 1000),
         setlistId: toId(body.setlistId, 'setlistId'),
         setlistLabel: optionalString(body.setlistLabel, 200),
-        sortOrder: Number.isInteger(Number(body.sortOrder)) ? Number(body.sortOrder) : 0,
+        sortOrder,
         isPublished: body.isPublished === undefined ? true : Boolean(body.isPublished),
         songs: { create: songs.map((s, i) => ({ songId: s.songId, role: s.role, sortOrder: i })) },
         members: { create: members.map((m) => ({ memberId: m.memberId })) },
@@ -228,6 +324,7 @@ adminPerformanceRouter.patch(
       data.categoryId = categoryId
     }
     if (body.section !== undefined) data.section = assertSection(body.section)
+    if (body.theaterType !== undefined) data.theaterType = assertTheaterType(body.theaterType)
     if (body.name !== undefined) data.name = optionalString(body.name, 200)
     if (body.stageType !== undefined) data.stageType = optionalString(body.stageType, 120)
     if (body.performedAt !== undefined) data.performedAt = toDate(body.performedAt)
@@ -243,14 +340,14 @@ adminPerformanceRouter.patch(
     if (body.isPublished !== undefined) data.isPublished = Boolean(body.isPublished)
 
     if (Array.isArray(body.songs)) {
+      const songs = await resolveSongs(parseSongs(body.songs))
       await prisma.performanceSong.deleteMany({ where: { performanceId: id } })
-      const songs = parseSongs(body.songs)
       data.songs = { create: songs.map((s, i) => ({ songId: s.songId, role: s.role, sortOrder: i })) }
     }
 
     if (Array.isArray(body.members)) {
+      const members = await resolveMembers(parseMembers(body.members))
       await prisma.performanceMember.deleteMany({ where: { performanceId: id } })
-      const members = parseMembers(body.members)
       data.members = { create: members.map((m) => ({ memberId: m.memberId })) }
     }
 

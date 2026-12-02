@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import { ApiError, asyncHandler, paginated, parsePagination, pathParam, requireString } from '../lib/http.ts'
+import { ApiError, asyncHandler, paginated, parsePagination, pathParam } from '../lib/http.ts'
 import { prisma } from '../prisma.ts'
 
 export const adminEventRouter = Router()
@@ -47,6 +47,56 @@ async function assertCategory(categoryId: number): Promise<void> {
   }
 }
 
+/** Performance master untuk sebuah kategori event (note = key kategori). */
+async function defaultPerformanceId(categoryId: number): Promise<number | null> {
+  const category = await prisma.rekapCategory.findUnique({
+    where: { id: categoryId },
+    select: { key: true },
+  })
+  if (!category?.key) return null
+
+  const performance = await prisma.performance.findFirst({
+    where: { categoryId, note: category.key },
+    orderBy: { id: 'asc' },
+    select: { id: true },
+  })
+  return performance?.id ?? null
+}
+
+/**
+ * Judul event opsional:
+ * - kalau diisi (>= 3 karakter) → pakai itu
+ * - kalau kosong → ambil performance.name yang ditautkan
+ * - kalau belum ada performance → fallback label kategori
+ */
+async function resolveEventTitle(
+  rawTitle: unknown,
+  performanceId: number | null,
+  categoryId: number,
+): Promise<string> {
+  const title = typeof rawTitle === 'string' ? rawTitle.trim() : ''
+
+  if (title) {
+    if (title.length < 3) throw new ApiError(400, 'title minimal 3 karakter')
+    return title.slice(0, 200)
+  }
+
+  if (performanceId) {
+    const performance = await prisma.performance.findUnique({
+      where: { id: performanceId },
+      select: { name: true },
+    })
+    const name = performance?.name?.trim()
+    if (name) return name.slice(0, 200)
+  }
+
+  const category = await prisma.rekapCategory.findUnique({
+    where: { id: categoryId },
+    select: { label: true },
+  })
+  return (category?.label ?? 'Event').slice(0, 200)
+}
+
 // GET /api/admin/event/meta — kategori event + daftar performance untuk form
 adminEventRouter.get(
   '/meta',
@@ -66,6 +116,7 @@ adminEventRouter.get(
           stageType: true,
           performedAt: true,
           section: true,
+          note: true,
           category: { select: { key: true, label: true } },
           setlist: { select: { title: true } },
         },
@@ -147,10 +198,13 @@ adminEventRouter.post(
   '/',
   asyncHandler(async (req, res) => {
     const body = (req.body ?? {}) as Record<string, unknown>
-    const title = requireString(body.title, 'title', { min: 3, max: 200 }).trim()
     const categoryId = toId(body.categoryId, 'categoryId')
     if (!categoryId) throw new ApiError(400, 'categoryId wajib diisi')
     await assertCategory(categoryId)
+
+    const performanceId =
+      toId(body.performanceId, 'performanceId') ?? (await defaultPerformanceId(categoryId))
+    const title = await resolveEventTitle(body.title, performanceId, categoryId)
 
     const created = await prisma.event.create({
       data: {
@@ -161,7 +215,7 @@ adminEventRouter.post(
         endsAt: toDate(body.endsAt),
         location: optionalString(body.location),
         isPublished: body.isPublished === undefined ? true : Boolean(body.isPublished),
-        performanceId: toId(body.performanceId, 'performanceId'),
+        performanceId,
       },
       include: detailInclude,
     })
@@ -181,22 +235,35 @@ adminEventRouter.patch(
 
     const body = (req.body ?? {}) as Record<string, unknown>
     const data: Record<string, unknown> = {}
+    let nextCategoryId = existing.categoryId
+    let nextPerformanceId: number | null = existing.performanceId
 
-    if (body.title !== undefined) {
-      data.title = requireString(body.title, 'title', { min: 3, max: 200 }).trim()
-    }
     if (body.categoryId !== undefined) {
       const categoryId = toId(body.categoryId, 'categoryId')
       if (!categoryId) throw new ApiError(400, 'categoryId wajib diisi')
       await assertCategory(categoryId)
       data.categoryId = categoryId
+      nextCategoryId = categoryId
     }
     if (body.imageUrl !== undefined) data.imageUrl = optionalString(body.imageUrl, 300)
     if (body.startsAt !== undefined) data.startsAt = toDate(body.startsAt)
     if (body.endsAt !== undefined) data.endsAt = toDate(body.endsAt)
     if (body.location !== undefined) data.location = optionalString(body.location)
     if (body.isPublished !== undefined) data.isPublished = Boolean(body.isPublished)
-    if (body.performanceId !== undefined) data.performanceId = toId(body.performanceId, 'performanceId')
+    if (body.performanceId !== undefined) {
+      const performanceId = toId(body.performanceId, 'performanceId')
+      // Kalau admin tidak memilih performance, tautkan otomatis ke master kategori.
+      nextPerformanceId = performanceId ?? (await defaultPerformanceId(nextCategoryId))
+      data.performanceId = nextPerformanceId
+    } else if (body.categoryId !== undefined) {
+      nextPerformanceId = await defaultPerformanceId(nextCategoryId)
+      data.performanceId = nextPerformanceId
+    }
+
+    // Judul opsional: kalau dikosongkan, ambil dari performance yang ditautkan.
+    if (body.title !== undefined) {
+      data.title = await resolveEventTitle(body.title, nextPerformanceId, nextCategoryId)
+    }
 
     const updated = await prisma.event.update({ where: { id }, data, include: detailInclude })
     res.json(updated)

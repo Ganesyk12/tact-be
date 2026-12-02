@@ -90,3 +90,36 @@ profileRouter.get(
     res.json({ items: events })
   }),
 )
+
+// GET /api/event-performances — kartu event (satu performance = satu tipe event)
+// Semua sesi/jadwalnya ada di relasi `events` (start & end date per sesi).
+profileRouter.get(
+  '/event-performances',
+  asyncHandler(async (_req, res) => {
+    const items = await prisma.performance.findMany({
+      where: {
+        isPublished: true,
+        note: { not: null },
+        category: { scope: 'event', isPublished: true },
+      },
+      orderBy: [{ sortOrder: 'asc' }, { performedAt: { sort: 'asc', nulls: 'last' } }, { id: 'asc' }],
+      include: {
+        category: { select: { id: true, key: true, label: true } },
+        events: {
+          where: { isPublished: true },
+          orderBy: [{ startsAt: { sort: 'asc', nulls: 'last' } }, { id: 'asc' }],
+          select: {
+            id: true,
+            title: true,
+            imageUrl: true,
+            startsAt: true,
+            endsAt: true,
+            location: true,
+          },
+        },
+      },
+    })
+
+    res.json({ items })
+  }),
+)

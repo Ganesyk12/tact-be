@@ -2,6 +2,7 @@ import { Router } from 'express'
 import type { Prisma } from '@prisma/client'
 import { asyncHandler, paginated, parsePagination, pathParam } from '../lib/http.ts'
 import { prisma } from '../prisma.ts'
+import { PERFORMANCE_THEATER_TYPES } from './adminPerformance.ts'
 
 export const rekapRouter = Router()
 
@@ -41,6 +42,7 @@ function serialize(p: PerformanceRow) {
   return {
     id: p.id,
     section: p.section,
+    theaterType: p.theaterType,
     name: p.name,
     stageType: p.stageType,
     performedAt: p.performedAt,
@@ -97,11 +99,32 @@ rekapRouter.get(
       },
     })
 
+    // Rincian jumlah show per jenis teater (Theater / Theater FX / Theater Sementara).
+    const showCategory = categories.find((c) => c.key === 'show')
+    const theaterCounts = new Map<string, number>()
+    if (showCategory) {
+      const grouped = await prisma.performance.groupBy({
+        by: ['theaterType'],
+        where: { categoryId: showCategory.id, theaterType: { not: null } },
+        _count: { _all: true },
+      })
+      for (const row of grouped) {
+        if (row.theaterType) theaterCounts.set(row.theaterType, row._count._all)
+      }
+    }
+
     res.json({
       categories: categories.map((c) => ({
         ...serializeCategory(c),
         total: c._count.performances,
         sections: SECTION_META[c.key ?? ''] ?? [],
+        theaterTypes:
+          c.key === 'show'
+            ? PERFORMANCE_THEATER_TYPES.map((type) => ({
+                type,
+                count: theaterCounts.get(type) ?? 0,
+              }))
+            : [],
       })),
     })
   }),

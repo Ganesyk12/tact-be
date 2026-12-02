@@ -461,6 +461,7 @@ model Performance {
   id           Int       @id @default(autoincrement())
   categoryId   Int       @map("category_id")
   section      String? // backdancer | theater | special | idn-live | event-ofc | offair | onair | concert
+  theaterType  String? @map("theater_type") // theater | theater-fx | theater-temp (khusus kategori show)
   name         String? // nama acara / event / konser
   stageType    String?   @map("stage_type") // Shonichi, Backdancers, Senshuuraku, Center, Debut, On Air, dst
   performedAt  DateTime? @map("performed_at") @db.Date
